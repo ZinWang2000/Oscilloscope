@@ -1,16 +1,19 @@
 <h1 align="center">Oscilloscope</h1>
 
-<p align="center">把 Mac 正在播放的声音，变成桌面上的一排实时频谱。</p>
-<p align="center"><strong>macOS 14.2+</strong> · Apple 芯片与 Intel · 最高 120 FPS · Swift / AppKit</p>
-
 <p align="center">
-  <a href="https://github.com/ZinWang2000/Oscilloscope/releases/download/v1.0/Oscilloscope-1.0-Universal.dmg"><strong>下载 macOS 通用版 1.0</strong></a>
-  &nbsp; · &nbsp; <a href="https://github.com/ZinWang2000/Oscilloscope/releases">所有版本</a>
+  <strong>简体中文</strong> · <a href="docs/README.zh-Hant.md">繁體中文</a> · <a href="docs/README.en.md">English</a> · <a href="docs/README.ja.md">日本語</a> · <a href="docs/README.ko.md">한국어</a> · <a href="docs/README.fr.md">Français</a> · <a href="docs/README.de.md">Deutsch</a> · <a href="docs/README.es.md">Español</a><br>
+  <a href="docs/README.pt.md">Português</a> · <a href="docs/README.it.md">Italiano</a> · <a href="docs/README.ru.md">Русский</a> · <a href="docs/README.tr.md">Türkçe</a> · <a href="docs/README.id.md">Bahasa Indonesia</a> · <a href="docs/README.th.md">ไทย</a> · <a href="docs/README.vi.md">Tiếng Việt</a>
 </p>
 
-Oscilloscope 是一个透明、无边框的 macOS 桌面小摆件。播放音乐或视频时，左侧的柱子显示低音，右侧显示高音。每根柱子从同一条底线向上跳动，顶部的小横线会在峰值短暂停留，然后缓缓落下。
+Oscilloscope 是一个透明、无边框的 macOS 桌面频谱摆件。播放音乐或视频时，左侧的柱子显示低音，右侧显示高音。每根柱子从同一条底线向上跳动，顶部的小横线会在峰值短暂停留，然后缓缓落下。
 
-你可以把它放在 Dock 上方，选一套和壁纸相配的渐变，再打开**鼠标穿透**。点击频谱所在的区域时，仍然能操作下方的窗口。所有设置都能从菜单栏调整。
+![84 根底部齐平的渐变频谱柱，峰值横线悬在柱顶](docs/spectrum.png)
+
+<p align="center"><em>应用根据合成测试音绘制的频谱 · 落日余晖 · 84 根 · 4096 点 FFT</em></p>
+
+[**下载 macOS 通用版 1.1**](https://github.com/ZinWang2000/Oscilloscope/releases/download/v1.1/Oscilloscope-1.1-Universal.dmg) · [所有版本](https://github.com/ZinWang2000/Oscilloscope/releases)
+
+你可以把它放在 Dock 上方，选一套和壁纸相配的渐变，再打开**鼠标穿透**。点击频谱所在的区域时，仍然能操作下方的窗口。支持的屏幕最高可达 120 FPS。
 
 ## 安装与授权
 
@@ -21,9 +24,17 @@ Oscilloscope 是一个透明、无边框的 macOS 桌面小摆件。播放音乐
 
 **兼容性**　通用版包含 Apple 芯片（`arm64`）和 Intel（`x86_64`）的原生代码，macOS 会自动选择。两种架构都需要 macOS 14.2 或更高版本。旧款 Intel Mac 可查阅 [Apple 的 macOS Sonoma 兼容机型列表](https://support.apple.com/zh-cn/105113)。
 
-**签名说明**　1.0 版使用本地临时签名，未使用 Developer ID 签名，也未经过 Apple 公证。首次打开时，macOS 可能提示无法验证开发者。请核对下载来源，参阅 [Apple 的应用打开说明](https://support.apple.com/zh-cn/102445)。
+**签名说明**　1.1 版使用本地临时签名，未使用 Developer ID 签名，也未经过 Apple 公证。首次打开时，macOS 可能提示无法验证开发者。请核对下载来源，参阅 [Apple 的应用打开说明](https://support.apple.com/zh-cn/102445)。
 
 **音频与隐私**　Oscilloscope 只在本机内存中分析系统播放的声音。它不使用麦克风，不保存或上传音频。暂停、隐藏频谱、电脑睡眠或退出应用时，采集会停止。
+
+## 切换语言
+
+点击菜单栏的波形图标，或右键点击频谱，打开带有地球图标的「语言」菜单。
+
+- **跟随系统**默认开启。应用按 macOS 的首选语言顺序匹配，找不到支持的语言时使用英语。
+- **手动切换**时，直接点选语言的原文名称。15 种语言都能立即生效，重启应用后会保留选择。切换不会中断音频采集。
+- 系统权限弹窗的语言由 macOS 决定。
 
 ## 桌面操作
 
@@ -59,17 +70,16 @@ Oscilloscope 是一个透明、无边框的 macOS 桌面小摆件。播放音乐
 
 ## 构建与测试
 
-仓库包含[应用源码](Oscilloscope)和[独立测试](Tests)。安装完整的 Xcode 后，可在仓库根目录用命令行构建，无需 Xcode 工程文件或第三方依赖。
+仓库包含[应用源码](Oscilloscope)和[独立测试](Tests)。安装完整的 Xcode 后，可在仓库根目录用命令行构建，无需 Xcode 工程文件或第三方依赖。命令行构建的开发版使用独立的应用标识和系统默认图标。测试不会采集音频，窗口测试需要登录 macOS 图形桌面。
 
 <details>
 <summary>从源码构建本机版本</summary>
 
-以下命令会在 `.build` 目录中生成适用于当前 Mac 的应用。这个开发版使用单独的应用标识和系统默认图标，首次运行时需要单独授予系统音频权限。
-
 ```sh
 export DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer
 app=.build/Oscilloscope.app
-mkdir -p "$app/Contents/MacOS"
+mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
+cp -R Oscilloscope/*.lproj "$app/Contents/Resources/"
 xcrun swiftc -O -swift-version 5 -target "$(uname -m)-apple-macosx14.2" \
   -import-objc-header Oscilloscope/SpectrumAtomic.h Oscilloscope/*.swift \
   -o "$app/Contents/MacOS/Oscilloscope"
@@ -79,11 +89,12 @@ plutil -convert xml1 -o "$app/Contents/Info.plist" - <<'JSON'
   "CFBundleName": "Oscilloscope",
   "CFBundleExecutable": "Oscilloscope",
   "CFBundlePackageType": "APPL",
-  "CFBundleVersion": "1",
-  "CFBundleShortVersionString": "1.0",
+  "CFBundleDevelopmentRegion": "en",
+  "CFBundleVersion": "2",
+  "CFBundleShortVersionString": "1.1",
   "LSMinimumSystemVersion": "14.2",
   "LSUIElement": true,
-  "NSAudioCaptureUsageDescription": "读取 Mac 正在播放的系统音频，实时显示桌面频谱。"
+  "NSAudioCaptureUsageDescription": "Oscilloscope analyzes system audio on this Mac to display a live spectrum. Audio is never saved or uploaded."
 }
 JSON
 codesign --force --sign - "$app"
@@ -95,8 +106,6 @@ open "$app"
 <details>
 <summary>运行独立测试</summary>
 
-[频谱测试](Tests/AnalyzerTests.swift)检查音频分析和参数切换。[窗口测试](Tests/PanelTests.swift)检查设置迁移、鼠标穿透与窗口布局。两项测试都不会采集系统音频，窗口测试需要登录 macOS 图形桌面。
-
 ```sh
 export DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer
 mkdir -p .build
@@ -105,9 +114,12 @@ xcrun swiftc -O -swift-version 5 -import-objc-header Oscilloscope/SpectrumAtomic
   Oscilloscope/SpectrumAnalyzer.swift Tests/AnalyzerTests.swift -o .build/AnalyzerTests
 .build/AnalyzerTests
 xcrun swiftc -O -swift-version 5 -import-objc-header Oscilloscope/SpectrumAtomic.h \
-  Oscilloscope/SpectrumAnalyzer.swift Oscilloscope/Appearance.swift \
+  Oscilloscope/SpectrumAnalyzer.swift Oscilloscope/Localization.swift Oscilloscope/Appearance.swift \
   Oscilloscope/SpectrumView.swift Tests/PanelTests.swift -o .build/PanelTests
 .build/PanelTests
+xcrun swiftc -swift-version 5 Oscilloscope/Localization.swift Tests/LocalizationTests.swift \
+  -o .build/LocalizationTests
+.build/LocalizationTests
 ```
 
 </details>

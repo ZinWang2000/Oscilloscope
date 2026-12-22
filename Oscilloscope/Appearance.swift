@@ -1,10 +1,10 @@
 import AppKit
 
 struct Palette {
-    let name: String
+    let name: Message
     let colors: [NSColor]
 
-    init(_ name: String, _ rgb: [Int]) {
+    init(_ name: Message, _ rgb: [Int]) {
         self.name = name
         colors = rgb.map {
             NSColor(srgbRed: CGFloat($0 >> 16) / 255,
@@ -28,22 +28,23 @@ struct Palette {
     }
 
     static let all = [
-        Palette("极光海岸", [0x54efbf, 0x57c8ff, 0xaf94ff]),
-        Palette("落日余晖", [0xffd56e, 0xff874b, 0xff517f, 0xbd67fa]),
-        Palette("热带汽水", [0xe1ff67, 0x66f19a, 0x17dfd7, 0x38baff]),
-        Palette("深海蓝调", [0x1ce9f5, 0x008bff, 0x4954ed, 0x8e67ff]),
-        Palette("樱花苏打", [0xff90b8, 0xffc8dc, 0xc9acff, 0x83dbff]),
-        Palette("霓虹夜色", [0x00ecff, 0x4764ff, 0xc346ff, 0xff4394]),
-        Palette("琥珀流金", [0xff8546, 0xffcc55, 0xfff3c4, 0xf5a653]),
-        Palette("玫瑰星云", [0xff5369, 0xff7ec9, 0xc87dff, 0x815dff]),
-        Palette("薄荷冰川", [0x00d599, 0x8dffd8, 0xe4ffff, 0x64ddff]),
-        Palette("彩虹光谱", [0xff5a71, 0xffac48, 0xffed69, 0x63f59d, 0x4bdcff, 0x8e88ff, 0xef7cff]),
-        Palette("月光白", [0xd8eaff, 0xffffff, 0xe8e2ff]),
-        Palette("石墨灰", [0x1d2534, 0x566176, 0x25283b])
+        Palette(.aurora, [0x54efbf, 0x57c8ff, 0xaf94ff]),
+        Palette(.sunset, [0xffd56e, 0xff874b, 0xff517f, 0xbd67fa]),
+        Palette(.tropical, [0xe1ff67, 0x66f19a, 0x17dfd7, 0x38baff]),
+        Palette(.ocean, [0x1ce9f5, 0x008bff, 0x4954ed, 0x8e67ff]),
+        Palette(.sakura, [0xff90b8, 0xffc8dc, 0xc9acff, 0x83dbff]),
+        Palette(.neon, [0x00ecff, 0x4764ff, 0xc346ff, 0xff4394]),
+        Palette(.amber, [0xff8546, 0xffcc55, 0xfff3c4, 0xf5a653]),
+        Palette(.rose, [0xff5369, 0xff7ec9, 0xc87dff, 0x815dff]),
+        Palette(.mint, [0x00d599, 0x8dffd8, 0xe4ffff, 0x64ddff]),
+        Palette(.rainbow, [0xff5a71, 0xffac48, 0xffed69, 0x63f59d, 0x4bdcff, 0x8e88ff, 0xef7cff]),
+        Palette(.moon, [0xd8eaff, 0xffffff, 0xe8e2ff]),
+        Palette(.graphite, [0x1d2534, 0x566176, 0x25283b])
     ]
 }
 
 struct Settings: Codable {
+    var language: AppLanguage?
     var locked = false
     var passThrough = false
     var floating = true
@@ -67,6 +68,7 @@ struct Settings: Codable {
     // Decode new options independently so old installations keep their desktop settings.
     init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: CodingKeys.self)
+        language = try? c.decode(AppLanguage.self, forKey: .language)
         locked = try c.decodeIfPresent(Bool.self, forKey: .locked) ?? locked
         passThrough = try c.decodeIfPresent(Bool.self, forKey: .passThrough) ?? passThrough
         floating = try c.decodeIfPresent(Bool.self, forKey: .floating) ?? floating

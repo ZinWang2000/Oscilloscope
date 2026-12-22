@@ -15,6 +15,16 @@ struct PanelTests {
         precondition(saved.origin == CGPoint(x: 123, y: 456) && saved.locked && saved.passThrough)
         precondition(!saved.floating && !saved.showPeaks && saved.scale == 150 && saved.palette == 3 && saved.gain == 6)
         precondition(saved.fftSize == 4096 && saved.barCount == 84)
+        precondition(saved.language == nil)
+        let unknown = try decode(#"{"language":"unknown","barCount":96,"locked":true}"#)
+        precondition(unknown.language == nil && unknown.barCount == 96 && unknown.locked)
+        var localized = saved
+        for choice in AppLanguage.allCases {
+            localized.language = choice
+            let restored = try JSONDecoder().decode(Settings.self, from: JSONEncoder().encode(localized))
+            precondition(restored.language == choice && restored.origin == saved.origin)
+            precondition(restored.scale == saved.scale && restored.locked && restored.passThrough)
+        }
 
         // The old original mode used 4096 points and 84 bars regardless of its inactive menu selections.
         let legacy = try decode(#"{"original":true,"fftSize":512,"fastOriginalResponse":false,"frequencyScale":"linear","barCount":160,"compensation":"aWeighted","palette":4}"#)

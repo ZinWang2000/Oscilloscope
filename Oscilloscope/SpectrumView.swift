@@ -96,7 +96,6 @@ final class SpectrumPanel: NSPanel {
         collectionBehavior = [.canJoinAllSpaces, .stationary, .fullScreenAuxiliary, .ignoresCycle]
         spectrum.wantsLayer = true
         spectrum.layerContentsRedrawPolicy = .onSetNeedsDisplay
-        spectrum.setAccessibilityLabel("系统音频频谱")
         contentView = spectrum
         apply(settings)
         position(at: settings.origin)

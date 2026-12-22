@@ -1,0 +1,1 @@
+"NSAudioCaptureUsageDescription" = "读取 Mac 正在播放的系统音频，实时显示桌面频谱。音频只在本机内存中分析，不保存或上传。";

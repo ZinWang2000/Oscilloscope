@@ -1,6 +1,16 @@
 import CoreAudio
 import Foundation
 
+/// Keep the operation and error code so an existing error can be relabeled at runtime.
+struct CaptureError: Error {
+    let reason: Message
+    let code: OSStatus
+
+    func text(in strings: Strings) -> String {
+        "\(strings[reason]) (\(code))"
+    }
+}
+
 /// Start and stop from the main thread. The sample pointers are valid only during
 /// the real-time callback. Device changes arrive on the main queue.
 final class AudioCapture {
@@ -20,7 +30,7 @@ final class AudioCapture {
             description.uuid = UUID()
             description.isPrivate = true
             description.muteBehavior = .unmuted
-            try check(AudioHardwareCreateProcessTap(description, &tap), "创建系统音频采集器")
+            try check(AudioHardwareCreateProcessTap(description, &tap), .tapFailed)
 
             // A tap-only device never adds a physical input, even with a USB or
             // Bluetooth device that has both headphones and a microphone.
@@ -36,18 +46,18 @@ final class AudioCapture {
                 ]]
             ]
             try check(AudioHardwareCreateAggregateDevice(settings as CFDictionary, &aggregate),
-                      "创建音频聚合设备")
+                      .deviceFailed)
 
             var format = AudioStreamBasicDescription()
             var size = UInt32(MemoryLayout.size(ofValue: format))
             var address = Self.address(kAudioTapPropertyFormat)
             try check(AudioObjectGetPropertyData(tap, &address, 0, nil, &size, &format),
-                      "读取播放格式")
+                      .formatFailed)
             let rate = aggregateRate() ?? format.mSampleRate
             guard format.mFormatID == kAudioFormatLinearPCM,
                   format.mFormatFlags & kAudioFormatFlagIsFloat != 0,
                   format.mBitsPerChannel == 32, rate.isFinite, rate > 0 else {
-                throw captureError("不支持当前系统音频格式", kAudioDeviceUnsupportedFormatError)
+                throw CaptureError(reason: .unsupported, code: kAudioDeviceUnsupportedFormatError)
             }
 
             let reader = TapReader(rate: rate, send: onSamples)
@@ -56,9 +66,9 @@ final class AudioCapture {
             let status = AudioDeviceCreateIOProcIDWithBlock(&ioProc, aggregate, nil) {
                 _, input, _, _, _ in reader.consume(input)
             }
-            try check(status, "创建音频回调")
+            try check(status, .callbackFailed)
             guard let ioProc else {
-                throw captureError("未取得音频回调", kAudioHardwareUnspecifiedError)
+                throw CaptureError(reason: .callbackMissing, code: kAudioHardwareUnspecifiedError)
             }
             let system = AudioObjectID(kAudioObjectSystemObject)
             observe(system, kAudioHardwarePropertyDefaultOutputDevice, onDeviceChange)
@@ -66,7 +76,7 @@ final class AudioCapture {
             observe(aggregate, kAudioDevicePropertyNominalSampleRate) { [weak self] in
                 if self?.aggregateRate() != rate { onDeviceChange() }
             }
-            try check(AudioDeviceStart(aggregate, ioProc), "启动系统音频采集")
+            try check(AudioDeviceStart(aggregate, ioProc), .startFailed)
         } catch {
             stop()
             throw error
@@ -123,13 +133,8 @@ final class AudioCapture {
         }
     }
 
-    private func captureError(_ reason: String, _ code: OSStatus) -> NSError {
-        NSError(domain: NSOSStatusErrorDomain, code: Int(code),
-                userInfo: [NSLocalizedDescriptionKey: "\(reason)（\(code)）"])
-    }
-
-    private func check(_ status: OSStatus, _ operation: String) throws {
-        if status != noErr { throw captureError(operation + "失败", status) }
+    private func check(_ status: OSStatus, _ reason: Message) throws {
+        if status != noErr { throw CaptureError(reason: reason, code: status) }
     }
 }
 

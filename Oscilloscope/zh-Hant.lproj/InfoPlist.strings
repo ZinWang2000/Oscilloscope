@@ -1,0 +1,1 @@
+"NSAudioCaptureUsageDescription" = "擷取 Mac 正在播放的系統音訊，即時顯示桌面頻譜。音訊只在這部 Mac 的記憶體中分析，不會儲存或上傳。";

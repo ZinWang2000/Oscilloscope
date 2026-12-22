@@ -28,11 +28,11 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private var firstDraw = false
     private(set) var paused = false
     private(set) var hidden = false
-    private(set) var errorMessage: String?
+    private var captureError: CaptureError?
+    private(set) lazy var strings = Strings(.resolve(settings.language))
 
     func applicationDidFinishLaunching(_ notification: Notification) {
-        item.button?.toolTip = "Oscilloscope · 桌面频谱"
-        updateIcon()
+        updateLanguage()
         item.menu = makeMenu()
         panel.spectrum.menu = makeMenu()
         panel.spectrum.onDragEnd = { [weak self] in self?.finishDrag() }
@@ -44,6 +44,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         link?.add(to: .main, forMode: .common)
 
         let nc = NotificationCenter.default
+        nc.addObserver(self, selector: #selector(languageDidChange),
+                       name: NSLocale.currentLocaleDidChangeNotification, object: nil)
         nc.addObserver(self, selector: #selector(screensChanged),
                        name: NSApplication.didChangeScreenParametersNotification, object: nil)
         nc.addObserver(self, selector: #selector(screenChanged),
@@ -88,7 +90,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     private func start() {
         stop()
         guard shouldRun else { return }
-        errorMessage = nil
+        captureError = nil
         let analyzer = panel.spectrum.analyzer
         analyzer.reset()
         panel.spectrum.needsDisplay = true
@@ -107,8 +109,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
             link?.isPaused = false
             report("Core Audio 已启动，\(analyzer.size) 点 FFT，\(analyzer.bandCount) 个偏移对数频段")
         } catch {
-            errorMessage = error.localizedDescription
-            report(error.localizedDescription)
+            captureError = error as? CaptureError ?? CaptureError(reason: .unknownError, code: -1)
+            report(status)
         }
         updateIcon()
     }
@@ -155,23 +157,42 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         updateIcon()
     }
 
+    func chooseLanguage(_ choice: AppLanguage?) {
+        settings.language = choice
+        settings.save()
+        updateLanguage()
+    }
+
+    @objc func languageDidChange() {
+        if settings.language == nil && strings.language != AppLanguage.resolve(nil) {
+            updateLanguage()
+        }
+    }
+
+    private func updateLanguage() {
+        strings = Strings(.resolve(settings.language))
+        item.button?.toolTip = "Oscilloscope · " + strings[.desktop]
+        panel.spectrum.setAccessibilityLabel(strings[.spectrum])
+        updateIcon()
+    }
+
     private func updateIcon() {
         let symbol: String
         if hidden { symbol = "eye.slash" }
         else if paused { symbol = "pause.circle" }
-        else if errorMessage != nil { symbol = "waveform.badge.exclamationmark" }
+        else if captureError != nil { symbol = "waveform.badge.exclamationmark" }
         else { symbol = "waveform" }
-        item.button?.image = NSImage(systemSymbolName: symbol, accessibilityDescription: "桌面频谱")
-            ?? NSImage(systemSymbolName: "waveform", accessibilityDescription: "桌面频谱")
+        item.button?.image = NSImage(systemSymbolName: symbol, accessibilityDescription: strings[.desktop])
+            ?? NSImage(systemSymbolName: "waveform", accessibilityDescription: strings[.desktop])
     }
 
     var status: String {
-        if hidden { return "频谱已隐藏，采集已停止" }
-        if paused { return "已暂停采集" }
-        if let errorMessage { return errorMessage }
-        if !started { return "正在连接系统音频…" }
-        if !receivedPCM { return "等待系统音频输入" }
-        return idle || !receivedSignal ? "等待声音 · 请播放音乐" : "正在显示系统音频"
+        if hidden { return strings[.hidden] }
+        if paused { return strings[.paused] }
+        if let captureError { return captureError.text(in: strings) }
+        if !started { return strings[.connecting] }
+        if !receivedPCM { return strings[.waiting] }
+        return strings[idle || !receivedSignal ? .quiet : .playing]
     }
 
     @objc private func screenChanged() { setFrameRate(idle: idle) }
