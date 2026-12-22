@@ -7,9 +7,9 @@
 
 <p align="center">Oscilloscope là tiện ích trong suốt, không viền, hiển thị phổ âm thanh trên màn hình nền macOS.</p>
 
-[![160 cột chuyển màu nhấp nhô theo “テトリス” trong khi các vạch đánh dấu đỉnh từ từ hạ xuống](spectrum-demo.png)](oscilloscope-demo.mp4)
+[![160 cột chuyển màu nhấp nhô theo “テトリス” trong khi các vạch đánh dấu đỉnh từ từ hạ xuống](spectrum-demo.png)](demo.md)
 
-<p align="center"><a href="oscilloscope-demo.mp4"><strong>▶ Xem toàn bộ video</strong></a> · <em>Quay khi đang phát <a href="https://youtu.be/Soy4jGPHr3g?si=1__t7mAdfNQ0w5Zn">“テトリス”</a> · Khoảng 1 phút · Không có âm thanh</em></p>
+<p align="center"><a href="demo.md"><strong>▶ Xem toàn bộ video</strong></a> · <em>Quay khi đang phát <a href="https://youtu.be/Soy4jGPHr3g?si=1__t7mAdfNQ0w5Zn">“テトリス”</a> · Khoảng 1 phút · Không có âm thanh</em></p>
 
 [**Tải Oscilloscope 1.2 cho macOS**](https://github.com/ZinWang2000/Oscilloscope/releases/download/v1.2/Oscilloscope-1.2-Universal.dmg) · [Tất cả phiên bản](https://github.com/ZinWang2000/Oscilloscope/releases)
 

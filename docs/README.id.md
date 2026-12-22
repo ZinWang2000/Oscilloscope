@@ -7,9 +7,9 @@
 
 <p align="center">Oscilloscope adalah widget spektrum audio transparan tanpa bingkai untuk desktop macOS.</p>
 
-[![160 batang bergradasi bergerak mengikuti “テトリス” sementara penanda puncak turun perlahan](spectrum-demo.png)](oscilloscope-demo.mp4)
+[![160 batang bergradasi bergerak mengikuti “テトリス” sementara penanda puncak turun perlahan](spectrum-demo.png)](demo.md)
 
-<p align="center"><a href="oscilloscope-demo.mp4"><strong>▶ Tonton demo lengkap</strong></a> · <em>Direkam saat <a href="https://youtu.be/Soy4jGPHr3g?si=1__t7mAdfNQ0w5Zn">“テトリス”</a> diputar · Sekitar 1 menit · Tanpa suara</em></p>
+<p align="center"><a href="demo.md"><strong>▶ Tonton demo lengkap</strong></a> · <em>Direkam saat <a href="https://youtu.be/Soy4jGPHr3g?si=1__t7mAdfNQ0w5Zn">“テトリス”</a> diputar · Sekitar 1 menit · Tanpa suara</em></p>
 
 [**Unduh Oscilloscope 1.2 untuk macOS**](https://github.com/ZinWang2000/Oscilloscope/releases/download/v1.2/Oscilloscope-1.2-Universal.dmg) · [Semua rilis](https://github.com/ZinWang2000/Oscilloscope/releases)
 

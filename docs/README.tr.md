@@ -7,9 +7,9 @@
 
 <p align="center">Oscilloscope, macOS masaüstü için saydam ve çerçevesiz bir ses spektrumu görselleştiricisidir.</p>
 
-[![160 renk geçişli çubuk “テトリス” ile hareket ederken tepe işaretleri yavaşça alçalıyor](spectrum-demo.png)](oscilloscope-demo.mp4)
+[![160 renk geçişli çubuk “テトリス” ile hareket ederken tepe işaretleri yavaşça alçalıyor](spectrum-demo.png)](demo.md)
 
-<p align="center"><a href="oscilloscope-demo.mp4"><strong>▶ Demonun tamamını izle</strong></a> · <em>Kayıt sırasında <a href="https://youtu.be/Soy4jGPHr3g?si=1__t7mAdfNQ0w5Zn">“テトリス”</a> çalıyordu · Yaklaşık 1 dk · Sessiz</em></p>
+<p align="center"><a href="demo.md"><strong>▶ Demonun tamamını izle</strong></a> · <em>Kayıt sırasında <a href="https://youtu.be/Soy4jGPHr3g?si=1__t7mAdfNQ0w5Zn">“テトリス”</a> çalıyordu · Yaklaşık 1 dk · Sessiz</em></p>
 
 [**macOS için Oscilloscope 1.2’i indirin**](https://github.com/ZinWang2000/Oscilloscope/releases/download/v1.2/Oscilloscope-1.2-Universal.dmg) · [Tüm sürümler](https://github.com/ZinWang2000/Oscilloscope/releases)
 

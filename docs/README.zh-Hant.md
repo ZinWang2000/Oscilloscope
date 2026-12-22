@@ -7,9 +7,9 @@
 
 <p align="center">Oscilloscope 是一款透明、無邊框的 macOS 桌面頻譜小工具</p>
 
-[![播放《テトリス》時，160 根漸層頻譜柱隨音樂起伏，峰值橫線緩緩落下](spectrum-demo.png)](oscilloscope-demo.mp4)
+[![播放《テトリス》時，160 根漸層頻譜柱隨音樂起伏，峰值橫線緩緩落下](spectrum-demo.png)](demo.md)
 
-<p align="center"><a href="oscilloscope-demo.mp4"><strong>▶ 觀看完整示範</strong></a> · <em>錄製時播放<a href="https://youtu.be/Soy4jGPHr3g?si=1__t7mAdfNQ0w5Zn">《テトリス》</a> · 約 1 分鐘 · 無聲錄影</em></p>
+<p align="center"><a href="demo.md"><strong>▶ 觀看完整示範</strong></a> · <em>錄製時播放<a href="https://youtu.be/Soy4jGPHr3g?si=1__t7mAdfNQ0w5Zn">《テトリス》</a> · 約 1 分鐘 · 無聲錄影</em></p>
 
 [**下載 macOS 通用版 1.2**](https://github.com/ZinWang2000/Oscilloscope/releases/download/v1.2/Oscilloscope-1.2-Universal.dmg) · [所有版本](https://github.com/ZinWang2000/Oscilloscope/releases)
 

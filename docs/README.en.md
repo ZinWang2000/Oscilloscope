@@ -7,9 +7,9 @@
 
 <p align="center">Oscilloscope is a transparent, borderless audio spectrum widget for the macOS desktop.</p>
 
-[![160 gradient bars respond to “テトリス” as the peak markers drift down](spectrum-demo.png)](oscilloscope-demo.mp4)
+[![160 gradient bars respond to “テトリス” as the peak markers drift down](spectrum-demo.png)](demo.md)
 
-<p align="center"><a href="oscilloscope-demo.mp4"><strong>▶ Watch the full demo</strong></a> · <em>Recorded while playing <a href="https://youtu.be/Soy4jGPHr3g?si=1__t7mAdfNQ0w5Zn">“テトリス”</a> · About 1 min · No audio</em></p>
+<p align="center"><a href="demo.md"><strong>▶ Watch the full demo</strong></a> · <em>Recorded while playing <a href="https://youtu.be/Soy4jGPHr3g?si=1__t7mAdfNQ0w5Zn">“テトリス”</a> · About 1 min · No audio</em></p>
 
 [**Download Oscilloscope 1.2 for macOS**](https://github.com/ZinWang2000/Oscilloscope/releases/download/v1.2/Oscilloscope-1.2-Universal.dmg) · [All releases](https://github.com/ZinWang2000/Oscilloscope/releases)
 

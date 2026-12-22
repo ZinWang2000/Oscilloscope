@@ -7,9 +7,9 @@
 
 <p align="center">Oscilloscope è un visualizzatore di spettro audio trasparente e senza bordi per la scrivania di macOS.</p>
 
-[![160 barre sfumate si muovono al ritmo di «テトリス» e gli indicatori di picco scendono lentamente](spectrum-demo.png)](oscilloscope-demo.mp4)
+[![160 barre sfumate si muovono al ritmo di «テトリス» e gli indicatori di picco scendono lentamente](spectrum-demo.png)](demo.md)
 
-<p align="center"><a href="oscilloscope-demo.mp4"><strong>▶ Guarda la demo completa</strong></a> · <em>Registrata durante la riproduzione di <a href="https://youtu.be/Soy4jGPHr3g?si=1__t7mAdfNQ0w5Zn">«テトリス»</a> · Circa 1 min · Senza audio</em></p>
+<p align="center"><a href="demo.md"><strong>▶ Guarda la demo completa</strong></a> · <em>Registrata durante la riproduzione di <a href="https://youtu.be/Soy4jGPHr3g?si=1__t7mAdfNQ0w5Zn">«テトリス»</a> · Circa 1 min · Senza audio</em></p>
 
 [**Scarica Oscilloscope 1.2 per macOS**](https://github.com/ZinWang2000/Oscilloscope/releases/download/v1.2/Oscilloscope-1.2-Universal.dmg) · [Tutte le versioni](https://github.com/ZinWang2000/Oscilloscope/releases)
 

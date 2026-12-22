@@ -7,9 +7,9 @@
 
 <p align="center">Oscilloscope는 테두리 없이 투명한 macOS 데스크탑용 오디오 스펙트럼 위젯입니다.</p>
 
-[![「テトリス」에 맞춰 오르내리는 그라데이션 막대 160개와 천천히 내려오는 피크 표시선](spectrum-demo.png)](oscilloscope-demo.mp4)
+[![「テトリス」에 맞춰 오르내리는 그라데이션 막대 160개와 천천히 내려오는 피크 표시선](spectrum-demo.png)](demo.md)
 
-<p align="center"><a href="oscilloscope-demo.mp4"><strong>▶ 전체 데모 보기</strong></a> · <em>녹화 당시 재생 곡 <a href="https://youtu.be/Soy4jGPHr3g?si=1__t7mAdfNQ0w5Zn">「テトリス」</a> · 약 1분 · 소리 없음</em></p>
+<p align="center"><a href="demo.md"><strong>▶ 전체 데모 보기</strong></a> · <em>녹화 당시 재생 곡 <a href="https://youtu.be/Soy4jGPHr3g?si=1__t7mAdfNQ0w5Zn">「テトリス」</a> · 약 1분 · 소리 없음</em></p>
 
 [**macOS용 Oscilloscope 1.2 다운로드**](https://github.com/ZinWang2000/Oscilloscope/releases/download/v1.2/Oscilloscope-1.2-Universal.dmg) · [모든 릴리스](https://github.com/ZinWang2000/Oscilloscope/releases)
 

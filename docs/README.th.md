@@ -7,9 +7,9 @@
 
 <p align="center">Oscilloscope เป็นวิดเจ็ตแสดงสเปกตรัมเสียงแบบโปร่งใสไร้กรอบบนเดสก์ท็อป macOS</p>
 
-[![แถบไล่สี 160 แถบเคลื่อนไหวตามเพลง “テトリス” ขณะที่ขีดแสดงค่าสูงสุดค่อย ๆ ลดระดับลง](spectrum-demo.png)](oscilloscope-demo.mp4)
+[![แถบไล่สี 160 แถบเคลื่อนไหวตามเพลง “テトリス” ขณะที่ขีดแสดงค่าสูงสุดค่อย ๆ ลดระดับลง](spectrum-demo.png)](demo.md)
 
-<p align="center"><a href="oscilloscope-demo.mp4"><strong>▶ ดูวิดีโอสาธิตฉบับเต็ม</strong></a> · <em>บันทึกขณะเล่นเพลง <a href="https://youtu.be/Soy4jGPHr3g?si=1__t7mAdfNQ0w5Zn">“テトリス”</a> · ประมาณ 1 นาที · ไม่มีเสียง</em></p>
+<p align="center"><a href="demo.md"><strong>▶ ดูวิดีโอสาธิตฉบับเต็ม</strong></a> · <em>บันทึกขณะเล่นเพลง <a href="https://youtu.be/Soy4jGPHr3g?si=1__t7mAdfNQ0w5Zn">“テトリス”</a> · ประมาณ 1 นาที · ไม่มีเสียง</em></p>
 
 [**ดาวน์โหลด Oscilloscope 1.2 สำหรับ macOS**](https://github.com/ZinWang2000/Oscilloscope/releases/download/v1.2/Oscilloscope-1.2-Universal.dmg) · [ดูทุกรุ่น](https://github.com/ZinWang2000/Oscilloscope/releases)
 

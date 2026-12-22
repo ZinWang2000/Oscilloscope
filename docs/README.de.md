@@ -7,9 +7,9 @@
 
 <p align="center">Oscilloscope ist eine transparente, rahmenlose Spektrumanzeige für den macOS-Schreibtisch.</p>
 
-[![160 Balken mit Farbverlauf bewegen sich zu „テトリス“, während die Spitzenmarkierungen langsam sinken](spectrum-demo.png)](oscilloscope-demo.mp4)
+[![160 Balken mit Farbverlauf bewegen sich zu „テトリス“, während die Spitzenmarkierungen langsam sinken](spectrum-demo.png)](demo.md)
 
-<p align="center"><a href="oscilloscope-demo.mp4"><strong>▶ Ganze Demo ansehen</strong></a> · <em>Aufgenommen bei der Wiedergabe von <a href="https://youtu.be/Soy4jGPHr3g?si=1__t7mAdfNQ0w5Zn">„テトリス“</a> · Ca. 1 Min. · Ohne Ton</em></p>
+<p align="center"><a href="demo.md"><strong>▶ Ganze Demo ansehen</strong></a> · <em>Aufgenommen bei der Wiedergabe von <a href="https://youtu.be/Soy4jGPHr3g?si=1__t7mAdfNQ0w5Zn">„テトリス“</a> · Ca. 1 Min. · Ohne Ton</em></p>
 
 [**Oscilloscope 1.2 für macOS laden**](https://github.com/ZinWang2000/Oscilloscope/releases/download/v1.2/Oscilloscope-1.2-Universal.dmg) · [Alle Versionen](https://github.com/ZinWang2000/Oscilloscope/releases)
 

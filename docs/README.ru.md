@@ -7,9 +7,9 @@
 
 <p align="center">Oscilloscope — прозрачный визуализатор звукового спектра без рамки для рабочего стола macOS.</p>
 
-[![160 градиентных столбцов движутся в такт «テトリス», а отметки пиков плавно опускаются](spectrum-demo.png)](oscilloscope-demo.mp4)
+[![160 градиентных столбцов движутся в такт «テトリス», а отметки пиков плавно опускаются](spectrum-demo.png)](demo.md)
 
-<p align="center"><a href="oscilloscope-demo.mp4"><strong>▶ Смотреть демо целиком</strong></a> · <em>Во время записи играла <a href="https://youtu.be/Soy4jGPHr3g?si=1__t7mAdfNQ0w5Zn">«テトリス»</a> · Около минуты · Без звука</em></p>
+<p align="center"><a href="demo.md"><strong>▶ Смотреть демо целиком</strong></a> · <em>Во время записи играла <a href="https://youtu.be/Soy4jGPHr3g?si=1__t7mAdfNQ0w5Zn">«テトリス»</a> · Около минуты · Без звука</em></p>
 
 [**Скачать Oscilloscope 1.2 для macOS**](https://github.com/ZinWang2000/Oscilloscope/releases/download/v1.2/Oscilloscope-1.2-Universal.dmg) · [Все версии](https://github.com/ZinWang2000/Oscilloscope/releases)
 
