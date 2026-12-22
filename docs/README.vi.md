@@ -57,6 +57,7 @@ export DEVELOPER_DIR=/Applications/Xcode.app/Contents/Developer
 app=.build/Oscilloscope.app
 mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
 cp -R Oscilloscope/*.lproj "$app/Contents/Resources/"
+cp LICENSE "$app/Contents/Resources/LICENSE"
 xcrun swiftc -O -swift-version 5 -target "$(uname -m)-apple-macosx14.2" \
   -import-objc-header Oscilloscope/SpectrumAtomic.h Oscilloscope/*.swift \
   -o "$app/Contents/MacOS/Oscilloscope"
@@ -100,3 +101,7 @@ xcrun swiftc -swift-version 5 Oscilloscope/Localization.swift Tests/Localization
 ```
 
 </details>
+
+## Giấy phép
+
+Oscilloscope được phát hành theo giấy phép [Apache License 2.0](../LICENSE).
