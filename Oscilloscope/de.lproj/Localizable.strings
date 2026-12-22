@@ -11,6 +11,7 @@
 "fine" = "Höchste Frequenzauflösung";
 "colors" = "Farbverläufe";
 "size" = "Anzeigegröße";
+"opacity" = "Deckkraft";
 "gain" = "Verstärkung der Anzeige";
 "peaks" = "Spitzenwerte markieren";
 "lock" = "Position sperren";

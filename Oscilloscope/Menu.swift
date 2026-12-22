@@ -2,7 +2,7 @@ import AppKit
 
 extension AppDelegate: NSMenuDelegate {
     private enum Command: Int {
-        case pause, hide, fftSize, barCount, palette, size, gain, peaks
+        case pause, hide, fftSize, barCount, palette, size, opacity, gain, peaks
         case lock, passThrough, float, position, language, retry, privacy, quit
     }
 
@@ -11,6 +11,11 @@ extension AppDelegate: NSMenuDelegate {
         menu.autoenablesItems = false
         menu.delegate = self
         return menu
+    }
+
+    func menuDidClose(_ menu: NSMenu) {
+        // Dragging can send dozens of values. Persist the final one once per menu session.
+        saveOpacityIfNeeded()
     }
 
     func menuNeedsUpdate(_ menu: NSMenu) {
@@ -72,6 +77,23 @@ extension AppDelegate: NSMenuDelegate {
         for size in Settings.sizes {
             _ = add("\(size)%", .size, in: sizes, value: size, checked: settings.scale == size)
         }
+        let title = strings[.opacity]
+        let opacity = submenu("\(title) · \(settings.opacity)%", icon: "circle.lefthalf.filled")
+        let parent = menu.items.last
+        let sliderItem = NSMenuItem()
+        sliderItem.view = OpacityControl(value: settings.opacity, label: title) { [weak self, weak opacity, weak parent] value in
+            self?.setOpacity(value, preview: true)
+            parent?.title = "\(title) · \(value)%"
+            for item in opacity?.items ?? [] where item.representedObject is Int {
+                item.state = item.representedObject as? Int == value ? .on : .off
+            }
+        }
+        opacity.addItem(sliderItem)
+        opacity.addItem(.separator())
+        for value in Settings.opacityPresets {
+            let hint = value == 100 ? " · " + strings[.standard] : ""
+            _ = add("\(value)%" + hint, .opacity, in: opacity, value: value, checked: settings.opacity == value)
+        }
         let gains = submenu(strings[.gain], icon: "slider.horizontal.3")
         for gain in Settings.gains {
             let label = gain == 0 ? "0 dB · " + strings[.standard] : (gain > 0 ? "+" : "") + "\(gain) dB"
@@ -117,6 +139,7 @@ extension AppDelegate: NSMenuDelegate {
             }
             return
         case .position: resetPosition(); return
+        case .opacity: setOpacity(value); return
         case .fftSize: settings.fftSize = value
         case .barCount: settings.barCount = value
         case .palette: settings.palette = value
@@ -128,5 +151,44 @@ extension AppDelegate: NSMenuDelegate {
         case .float: settings.floating.toggle()
         }
         applySettings()
+    }
+}
+
+/// Fixed space for the percentage keeps the slider track still as the number changes.
+private final class OpacityControl: NSView {
+    private let percentage = NSTextField(labelWithString: "")
+    private let onChange: (Int) -> Void
+
+    init(value: Int, label: String, onChange: @escaping (Int) -> Void) {
+        self.onChange = onChange
+        super.init(frame: NSRect(x: 0, y: 0, width: 248, height: 38))
+        let range = Settings.opacityRange
+        let slider = NSSlider(value: Double(value), minValue: Double(range.lowerBound),
+                              maxValue: Double(range.upperBound), target: self, action: #selector(changed(_:)))
+        slider.frame = NSRect(x: 13, y: 8, width: 172, height: 22)
+        slider.autoresizingMask = [.width]
+        slider.isContinuous = true
+        slider.setAccessibilityLabel(label)
+        slider.setAccessibilityValueDescription("\(value)%")
+        addSubview(slider)
+
+        percentage.font = .monospacedDigitSystemFont(ofSize: 13, weight: .medium)
+        percentage.alignment = .right
+        percentage.stringValue = "\(value)%"
+        percentage.frame = NSRect(x: 189, y: 10, width: 46, height: 18)
+        percentage.autoresizingMask = [.minXMargin]
+        percentage.setAccessibilityElement(false)
+        addSubview(percentage)
+    }
+
+    required init?(coder: NSCoder) { nil }
+
+    @objc private func changed(_ sender: NSSlider) {
+        let value = Int(sender.doubleValue.rounded())
+        let text = "\(value)%"
+        guard text != percentage.stringValue else { return }
+        percentage.stringValue = text
+        sender.setAccessibilityValueDescription(text)
+        onChange(value)
     }
 }

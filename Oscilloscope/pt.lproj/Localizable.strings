@@ -11,6 +11,7 @@
 "fine" = "Resolução de frequência máxima";
 "colors" = "Gradientes de cor";
 "size" = "Tamanho de apresentação";
+"opacity" = "Opacidade";
 "gain" = "Ganho do espectro";
 "peaks" = "Marcadores de picos";
 "lock" = "Bloquear a posição";

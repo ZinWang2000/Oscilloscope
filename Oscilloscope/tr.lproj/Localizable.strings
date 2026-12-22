@@ -11,6 +11,7 @@
 "fine" = "En yüksek frekans çözünürlüğü";
 "colors" = "Renk geçişleri";
 "size" = "Görüntü boyutu";
+"opacity" = "Opaklık";
 "gain" = "Spektrum kazancı";
 "peaks" = "Tepe işaretleri";
 "lock" = "Konumu kilitle";

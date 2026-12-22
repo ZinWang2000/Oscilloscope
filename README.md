@@ -11,7 +11,7 @@ Oscilloscope 是一个透明、无边框的 macOS 桌面频谱摆件。播放音
 
 <p align="center"><em>应用根据合成测试音绘制的频谱 · 落日余晖 · 84 根 · 4096 点 FFT</em></p>
 
-[**下载 macOS 通用版 1.1**](https://github.com/ZinWang2000/Oscilloscope/releases/download/v1.1/Oscilloscope-1.1-Universal.dmg) · [所有版本](https://github.com/ZinWang2000/Oscilloscope/releases)
+[**下载 macOS 通用版 1.2**](https://github.com/ZinWang2000/Oscilloscope/releases/download/v1.2/Oscilloscope-1.2-Universal.dmg) · [所有版本](https://github.com/ZinWang2000/Oscilloscope/releases)
 
 你可以把它放在 Dock 上方，选一套和壁纸相配的渐变，再打开**鼠标穿透**。点击频谱所在的区域时，仍然能操作下方的窗口。支持的屏幕最高可达 120 FPS。
 
@@ -24,7 +24,7 @@ Oscilloscope 是一个透明、无边框的 macOS 桌面频谱摆件。播放音
 
 **兼容性**　通用版包含 Apple 芯片（`arm64`）和 Intel（`x86_64`）的原生代码，macOS 会自动选择。两种架构都需要 macOS 14.2 或更高版本。旧款 Intel Mac 可查阅 [Apple 的 macOS Sonoma 兼容机型列表](https://support.apple.com/zh-cn/105113)。
 
-**签名说明**　1.1 版使用本地临时签名，未使用 Developer ID 签名，也未经过 Apple 公证。首次打开时，macOS 可能提示无法验证开发者。请核对下载来源，参阅 [Apple 的应用打开说明](https://support.apple.com/zh-cn/102445)。
+**签名说明**　1.2 版使用本地临时签名，未使用 Developer ID 签名，也未经过 Apple 公证。首次打开时，macOS 可能提示无法验证开发者。请核对下载来源，参阅 [Apple 的应用打开说明](https://support.apple.com/zh-cn/102445)。
 
 **音频与隐私**　Oscilloscope 只在本机内存中分析系统播放的声音。它不使用麦克风，不保存或上传音频。暂停、隐藏频谱、电脑睡眠或退出应用时，采集会停止。
 
@@ -51,6 +51,8 @@ Oscilloscope 是一个透明、无边框的 macOS 桌面频谱摆件。播放音
 | 隐藏频谱 | 收起摆件并停止采集。通过菜单栏的「显示频谱」找回。 |
 
 **外观**　「渐变配色」提供 12 套带色带预览的配色，默认使用「极光海岸」。在「显示大小」中可选 70%、85%、100%、125%、150% 或 200%。取消勾选「峰值横线」即可只保留柱体。
+
+**不透明度**　从菜单栏或频谱的右键菜单打开「不透明度」。拖动滑块，按 1% 的步长在 10%～100% 之间调节，柱体和峰值横线会实时变化。也可以直接选 20%、40%、60%、80% 或 100%。默认值为 100%，下次启动会保留上次的选择。
 
 **频谱增益**　如果声音很轻，试试 +6 dB。如果柱子经常顶到上沿，试试 −6 dB。共 7 档，从 −12 dB 到 +24 dB，默认 0 dB。增益只影响柱高，系统音量保持不变。
 
@@ -91,8 +93,8 @@ plutil -convert xml1 -o "$app/Contents/Info.plist" - <<'JSON'
   "CFBundleExecutable": "Oscilloscope",
   "CFBundlePackageType": "APPL",
   "CFBundleDevelopmentRegion": "en",
-  "CFBundleVersion": "2",
-  "CFBundleShortVersionString": "1.1",
+  "CFBundleVersion": "3",
+  "CFBundleShortVersionString": "1.2",
   "LSMinimumSystemVersion": "14.2",
   "LSUIElement": true,
   "NSAudioCaptureUsageDescription": "Oscilloscope analyzes system audio on this Mac to display a live spectrum. Audio is never saved or uploaded."

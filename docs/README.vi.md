@@ -9,7 +9,7 @@ Oscilloscope hiển thị phổ âm thanh trên màn hình nền của máy Mac 
 
 ![84 cột phổ âm chuyển màu với các vạch đánh dấu đỉnh](spectrum.png)
 
-[**Tải Oscilloscope 1.1 cho macOS**](https://github.com/ZinWang2000/Oscilloscope/releases/download/v1.1/Oscilloscope-1.1-Universal.dmg) · [Tất cả phiên bản](https://github.com/ZinWang2000/Oscilloscope/releases)
+[**Tải Oscilloscope 1.2 cho macOS**](https://github.com/ZinWang2000/Oscilloscope/releases/download/v1.2/Oscilloscope-1.2-Universal.dmg) · [Tất cả phiên bản](https://github.com/ZinWang2000/Oscilloscope/releases)
 
 ## Cài đặt và bắt đầu
 
@@ -38,6 +38,8 @@ Mở mục **Ngôn ngữ** từ biểu tượng dạng sóng trên thanh menu ho
 | Ẩn phổ âm thanh | Dừng thu âm thanh và ẩn tiện ích. Chọn **Hiện phổ âm thanh** trên thanh menu để hiện lại. |
 
 Bạn có thể chọn một trong 12 bảng màu chuyển sắc và 6 kích thước từ 70% đến 200%. Bật hoặc tắt vạch đỉnh và điều chỉnh độ khuếch đại phổ từ −12 đến +24 dB mà không làm thay đổi âm lượng phát. Tốc độ hiển thị có thể đạt 120 FPS trên màn hình tương thích.
+
+Chọn **Độ mờ đục** trên thanh menu hoặc trong menu hiện ra khi bạn bấm chuột phải vào phổ. Kéo thanh trượt từ 10% đến 100% theo từng bước 1% để xem ngay kết quả. Bạn cũng có thể chọn nhanh 20%, 40%, 60%, 80% hoặc 100%. Giá trị mặc định là 100%. Ứng dụng ghi nhớ lựa chọn gần nhất khi bạn mở lại.
 
 ## Khắc phục sự cố
 
@@ -68,8 +70,8 @@ plutil -convert xml1 -o "$app/Contents/Info.plist" - <<'JSON'
   "CFBundleExecutable": "Oscilloscope",
   "CFBundlePackageType": "APPL",
   "CFBundleDevelopmentRegion": "en",
-  "CFBundleVersion": "2",
-  "CFBundleShortVersionString": "1.1",
+  "CFBundleVersion": "3",
+  "CFBundleShortVersionString": "1.2",
   "LSMinimumSystemVersion": "14.2",
   "LSUIElement": true,
   "NSAudioCaptureUsageDescription": "Oscilloscope analyzes system audio on this Mac to display a live spectrum. Audio is never saved or uploaded."

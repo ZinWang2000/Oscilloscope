@@ -11,6 +11,7 @@
 "fine" = "Resolusi frekuensi tertinggi";
 "colors" = "Gradasi warna";
 "size" = "Ukuran tampilan";
+"opacity" = "Opasitas";
 "gain" = "Penguatan spektrum";
 "peaks" = "Penanda puncak";
 "lock" = "Kunci posisi";

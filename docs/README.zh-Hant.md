@@ -9,7 +9,7 @@ Oscilloscope 是一款透明、無邊框的 macOS 桌面頻譜小工具。播放
 
 ![84 根底部對齊的漸層頻譜柱，頂端顯示峰值標記](spectrum.png)
 
-[**下載 macOS 通用版 1.1**](https://github.com/ZinWang2000/Oscilloscope/releases/download/v1.1/Oscilloscope-1.1-Universal.dmg) · [所有版本](https://github.com/ZinWang2000/Oscilloscope/releases)
+[**下載 macOS 通用版 1.2**](https://github.com/ZinWang2000/Oscilloscope/releases/download/v1.2/Oscilloscope-1.2-Universal.dmg) · [所有版本](https://github.com/ZinWang2000/Oscilloscope/releases)
 
 ## 安裝與授權
 
@@ -38,6 +38,8 @@ Oscilloscope 是一款透明、無邊框的 macOS 桌面頻譜小工具。播放
 | 隱藏頻譜 | 停止擷取並隱藏小工具。從選單列選擇「顯示頻譜」即可恢復。 |
 
 提供 12 種漸層配色和 70% 至 200% 的六種大小。可以開關峰值標記，或調整 −12 至 +24 dB 的頻譜增益，不會改變播放音量。支援的螢幕最高可達 120 FPS。
+
+從選單列或在頻譜上按一下滑鼠右鍵，選擇「不透明度」。拖移滑桿即可在 10% 到 100% 之間以 1% 為單位調整，並即時預覽效果。也可直接選擇 20%、40%、60%、80% 或 100%。預設值為 100%，下次啟動時會保留上次的設定。
 
 ## 常見問題
 
@@ -68,8 +70,8 @@ plutil -convert xml1 -o "$app/Contents/Info.plist" - <<'JSON'
   "CFBundleExecutable": "Oscilloscope",
   "CFBundlePackageType": "APPL",
   "CFBundleDevelopmentRegion": "en",
-  "CFBundleVersion": "2",
-  "CFBundleShortVersionString": "1.1",
+  "CFBundleVersion": "3",
+  "CFBundleShortVersionString": "1.2",
   "LSMinimumSystemVersion": "14.2",
   "LSUIElement": true,
   "NSAudioCaptureUsageDescription": "Oscilloscope analyzes system audio on this Mac to display a live spectrum. Audio is never saved or uploaded."

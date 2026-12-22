@@ -9,7 +9,7 @@ Oscilloscope แสดงสเปกตรัมเสียงบนเดส�
 
 ![แถบสเปกตรัมไล่สี 84 แถบพร้อมขีดแสดงค่าสูงสุด](spectrum.png)
 
-[**ดาวน์โหลด Oscilloscope 1.1 สำหรับ macOS**](https://github.com/ZinWang2000/Oscilloscope/releases/download/v1.1/Oscilloscope-1.1-Universal.dmg) · [ดูทุกรุ่น](https://github.com/ZinWang2000/Oscilloscope/releases)
+[**ดาวน์โหลด Oscilloscope 1.2 สำหรับ macOS**](https://github.com/ZinWang2000/Oscilloscope/releases/download/v1.2/Oscilloscope-1.2-Universal.dmg) · [ดูทุกรุ่น](https://github.com/ZinWang2000/Oscilloscope/releases)
 
 ## การติดตั้งและเริ่มใช้งาน
 
@@ -38,6 +38,8 @@ Oscilloscope แสดงสเปกตรัมเสียงบนเดส�
 | ซ่อนสเปกตรัม | หยุดรับเสียงและซ่อนวิดเจ็ต เลือก **แสดงสเปกตรัม** บนแถบเมนูเพื่อให้วิดเจ็ตกลับมา |
 
 เลือกชุดสีไล่ระดับได้ 12 แบบและขนาดการแสดงผล 6 ระดับตั้งแต่ 70% ถึง 200% คุณสามารถเปิดหรือปิดขีดแสดงค่าสูงสุด หรือปรับอัตราขยายสเปกตรัมได้ตั้งแต่ −12 ถึง +24 dB โดยไม่เปลี่ยนระดับเสียงที่เล่น บนหน้าจอที่รองรับ แอปจะแสดงผลได้สูงสุด 120 FPS
+
+เลือก **ความทึบ** จากแถบเมนูหรือจากเมนูที่ปรากฏเมื่อคลิกขวาที่สเปกตรัม ลากแถบเลื่อนเพื่อปรับค่าจาก 10% ถึง 100% ทีละ 1% และดูผลได้ทันที หรือเลือกค่าที่ตั้งไว้ล่วงหน้าได้ที่ 20%, 40%, 60%, 80% หรือ 100% ค่าเริ่มต้นคือ 100% แอปจะจำค่าที่เลือกล่าสุดไว้เมื่อเปิดครั้งถัดไป
 
 ## การแก้ไขปัญหา
 
@@ -68,8 +70,8 @@ plutil -convert xml1 -o "$app/Contents/Info.plist" - <<'JSON'
   "CFBundleExecutable": "Oscilloscope",
   "CFBundlePackageType": "APPL",
   "CFBundleDevelopmentRegion": "en",
-  "CFBundleVersion": "2",
-  "CFBundleShortVersionString": "1.1",
+  "CFBundleVersion": "3",
+  "CFBundleShortVersionString": "1.2",
   "LSMinimumSystemVersion": "14.2",
   "LSUIElement": true,
   "NSAudioCaptureUsageDescription": "Oscilloscope analyzes system audio on this Mac to display a live spectrum. Audio is never saved or uploaded."

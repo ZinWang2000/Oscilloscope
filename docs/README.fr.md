@@ -9,7 +9,7 @@ Visualisez le spectre audio de votre Mac directement sur le bureau, sans fond ni
 
 ![84 barres en dégradé surmontées de repères de crête](spectrum.png)
 
-[**Télécharger Oscilloscope 1.1 pour macOS**](https://github.com/ZinWang2000/Oscilloscope/releases/download/v1.1/Oscilloscope-1.1-Universal.dmg) · [Toutes les versions](https://github.com/ZinWang2000/Oscilloscope/releases)
+[**Télécharger Oscilloscope 1.2 pour macOS**](https://github.com/ZinWang2000/Oscilloscope/releases/download/v1.2/Oscilloscope-1.2-Universal.dmg) · [Toutes les versions](https://github.com/ZinWang2000/Oscilloscope/releases)
 
 ## Installation et premiers pas
 
@@ -38,6 +38,8 @@ Ouvrez **Langue** dans la barre des menus ou faites un clic droit sur le spectre
 | Masquer le spectre | Arrête la capture et masque le widget. Choisissez **Afficher le spectre** dans la barre des menus pour le faire réapparaître. |
 
 Choisissez parmi 12 dégradés et six tailles de 70 % à 200 %. Affichez ou masquez les repères de crête et réglez le gain du spectre de −12 à +24 dB sans changer le volume de lecture. L’affichage atteint 120 images par seconde sur les écrans compatibles.
+
+Sélectionnez **Opacité** dans la barre des menus ou faites un clic droit sur le spectre pour accéder à cette option. Faites glisser le curseur de 10 % à 100 % par pas de 1 % pour voir le résultat en direct. Vous pouvez aussi choisir directement 20 %, 40 %, 60 %, 80 % ou 100 %. La valeur par défaut est de 100 %. L’app mémorise votre dernier choix.
 
 ## Dépannage
 
@@ -68,8 +70,8 @@ plutil -convert xml1 -o "$app/Contents/Info.plist" - <<'JSON'
   "CFBundleExecutable": "Oscilloscope",
   "CFBundlePackageType": "APPL",
   "CFBundleDevelopmentRegion": "en",
-  "CFBundleVersion": "2",
-  "CFBundleShortVersionString": "1.1",
+  "CFBundleVersion": "3",
+  "CFBundleShortVersionString": "1.2",
   "LSMinimumSystemVersion": "14.2",
   "LSUIElement": true,
   "NSAudioCaptureUsageDescription": "Oscilloscope analyzes system audio on this Mac to display a live spectrum. Audio is never saved or uploaded."

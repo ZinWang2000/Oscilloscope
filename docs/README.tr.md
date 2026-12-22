@@ -9,7 +9,7 @@ Oscilloscope, Mac’inizdeki ses spektrumunu saydam ve çerçevesiz bir pencered
 
 ![Renk geçişli 84 çubuk ve tepe işaretleri](spectrum.png)
 
-[**macOS için Oscilloscope 1.1’i indirin**](https://github.com/ZinWang2000/Oscilloscope/releases/download/v1.1/Oscilloscope-1.1-Universal.dmg) · [Tüm sürümler](https://github.com/ZinWang2000/Oscilloscope/releases)
+[**macOS için Oscilloscope 1.2’i indirin**](https://github.com/ZinWang2000/Oscilloscope/releases/download/v1.2/Oscilloscope-1.2-Universal.dmg) · [Tüm sürümler](https://github.com/ZinWang2000/Oscilloscope/releases)
 
 ## Yükleme ve ilk kullanım
 
@@ -38,6 +38,8 @@ Menü çubuğundan **Dil** menüsünü açın veya spektruma sağ tıklayıp dü
 | Spektrumu gizle | Ses yakalamayı durdurur ve aracı gizler. Geri getirmek için menü çubuğundan **Spektrumu göster** seçeneğini seçin. |
 
 12 renk geçişi ve %70 ile %200 arasında altı boyut arasından seçim yapabilirsiniz. Tepe işaretlerini açıp kapatabilir, ses düzeyini değiştirmeden spektrum kazancını −12 ile +24 dB arasında ayarlayabilirsiniz. Uyumlu ekranlarda yenileme hızı saniyede 120 kareye ulaşabilir.
+
+Menü çubuğundan veya spektruma sağ tıkladığınızda açılan menüden **Opaklık** seçeneğini seçin. Değişiklikleri anında görmek için kaydırıcıyı %10 ile %100 arasında %1’lik adımlarla hareket ettirin. Dilerseniz doğrudan %20, %40, %60, %80 veya %100 değerlerinden birini seçin. Varsayılan değer %100’dür. Uygulama son seçiminizi hatırlar.
 
 ## Sorun giderme
 
@@ -68,8 +70,8 @@ plutil -convert xml1 -o "$app/Contents/Info.plist" - <<'JSON'
   "CFBundleExecutable": "Oscilloscope",
   "CFBundlePackageType": "APPL",
   "CFBundleDevelopmentRegion": "en",
-  "CFBundleVersion": "2",
-  "CFBundleShortVersionString": "1.1",
+  "CFBundleVersion": "3",
+  "CFBundleShortVersionString": "1.2",
   "LSMinimumSystemVersion": "14.2",
   "LSUIElement": true,
   "NSAudioCaptureUsageDescription": "Oscilloscope analyzes system audio on this Mac to display a live spectrum. Audio is never saved or uploaded."

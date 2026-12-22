@@ -51,6 +51,7 @@ struct Settings: Codable {
     var showPeaks = true
     var palette = 0
     var scale = 100
+    var opacity = 100
     var gain = 0
     var origin: CGPoint?
     var fftSize = SpectrumAnalyzer.defaultSize
@@ -60,6 +61,8 @@ struct Settings: Codable {
     private enum LegacyKey: String, CodingKey { case original }
 
     static let sizes = [70, 85, 100, 125, 150, 200]
+    static let opacityRange = 10...100
+    static let opacityPresets = [20, 40, 60, 80, 100]
     static let gains = [-12, -6, 0, 6, 12, 18, 24]
     private static let key = "desktopSpectrum.v1"
 
@@ -76,6 +79,7 @@ struct Settings: Codable {
         origin = try c.decodeIfPresent(CGPoint.self, forKey: .origin)
         if let i = try? c.decode(Int.self, forKey: .palette), Palette.all.indices.contains(i) { palette = i }
         if let i = try? c.decode(Int.self, forKey: .scale), Self.sizes.contains(i) { scale = i }
+        if let i = try? c.decode(Int.self, forKey: .opacity), Self.opacityRange.contains(i) { opacity = i }
         if let i = try? c.decode(Int.self, forKey: .gain), Self.gains.contains(i) { gain = i }
         let legacy = try decoder.container(keyedBy: LegacyKey.self)
         let usingOriginal = (try? legacy.decode(Bool.self, forKey: .original)) ?? false

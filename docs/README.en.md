@@ -9,7 +9,7 @@ A transparent, borderless spectrum visualizer for the Mac. Bars rise from a shar
 
 ![84 gradient bars with peak markers above each bar](spectrum.png)
 
-[**Download Oscilloscope 1.1 for macOS**](https://github.com/ZinWang2000/Oscilloscope/releases/download/v1.1/Oscilloscope-1.1-Universal.dmg) · [All releases](https://github.com/ZinWang2000/Oscilloscope/releases)
+[**Download Oscilloscope 1.2 for macOS**](https://github.com/ZinWang2000/Oscilloscope/releases/download/v1.2/Oscilloscope-1.2-Universal.dmg) · [All releases](https://github.com/ZinWang2000/Oscilloscope/releases)
 
 ## Install and get started
 
@@ -38,6 +38,8 @@ Open **Language** in the menu bar or right-click the spectrum and choose the glo
 | Hide spectrum | Stop capture and hide the widget. Choose **Show spectrum** in the menu bar to bring it back. |
 
 Choose from 12 gradients and six sizes from 70% to 200%. Toggle peak markers or change the spectrum gain from −12 to +24 dB without changing playback volume. The display supports up to 120 FPS on compatible screens.
+
+Choose **Opacity** from the menu bar or by right-clicking the spectrum. Drag the slider from 10% to 100% in 1% steps to preview changes in real time, or pick 20%, 40%, 60%, 80% or 100%. The default is 100%. The app remembers your choice between launches.
 
 ## Troubleshooting
 
@@ -68,8 +70,8 @@ plutil -convert xml1 -o "$app/Contents/Info.plist" - <<'JSON'
   "CFBundleExecutable": "Oscilloscope",
   "CFBundlePackageType": "APPL",
   "CFBundleDevelopmentRegion": "en",
-  "CFBundleVersion": "2",
-  "CFBundleShortVersionString": "1.1",
+  "CFBundleVersion": "3",
+  "CFBundleShortVersionString": "1.2",
   "LSMinimumSystemVersion": "14.2",
   "LSUIElement": true,
   "NSAudioCaptureUsageDescription": "Oscilloscope analyzes system audio on this Mac to display a live spectrum. Audio is never saved or uploaded."

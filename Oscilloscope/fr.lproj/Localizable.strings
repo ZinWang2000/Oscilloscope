@@ -11,6 +11,7 @@
 "fine" = "Résolution fréquentielle maximale";
 "colors" = "Dégradés de couleurs";
 "size" = "Taille d’affichage";
+"opacity" = "Opacité";
 "gain" = "Gain du spectre";
 "peaks" = "Repères de crête";
 "lock" = "Verrouiller la position";

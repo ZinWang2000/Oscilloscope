@@ -9,7 +9,7 @@ Mac 데스크탑에 테두리 없이 투명한 오디오 스펙트럼을 표시�
 
 ![아래쪽이 정렬된 그라디언트 막대 84개와 각 막대의 피크 표시](spectrum.png)
 
-[**macOS용 Oscilloscope 1.1 다운로드**](https://github.com/ZinWang2000/Oscilloscope/releases/download/v1.1/Oscilloscope-1.1-Universal.dmg) · [모든 릴리스](https://github.com/ZinWang2000/Oscilloscope/releases)
+[**macOS용 Oscilloscope 1.2 다운로드**](https://github.com/ZinWang2000/Oscilloscope/releases/download/v1.2/Oscilloscope-1.2-Universal.dmg) · [모든 릴리스](https://github.com/ZinWang2000/Oscilloscope/releases)
 
 ## 설치 및 시작하기
 
@@ -38,6 +38,8 @@ Mac 데스크탑에 테두리 없이 투명한 오디오 스펙트럼을 표시�
 | 스펙트럼 가리기 | 캡처를 중단하고 위젯을 가립니다. 메뉴 막대에서 **스펙트럼 보기**를 선택하면 다시 나타납니다. |
 
 그라디언트 12종과 70%부터 200%까지 6단계의 표시 크기 중에서 선택할 수 있습니다. 피크 표시선을 켜거나 끌 수 있고, 재생 음량을 바꾸지 않고도 스펙트럼 게인을 −12~+24 dB 범위에서 조절할 수 있습니다. 지원되는 디스플레이에서는 최대 120 FPS로 표시합니다.
+
+메뉴 막대에서 **불투명도**를 선택하거나 스펙트럼을 마우스 오른쪽 버튼으로 클릭해 같은 항목을 선택하세요. 슬라이더로 10%부터 100%까지 1% 단위로 조절하면서 결과를 실시간으로 확인할 수 있습니다. 20%, 40%, 60%, 80%, 100% 중 하나를 바로 선택해도 됩니다. 기본값은 100%이며 앱을 다시 열어도 마지막 설정이 유지됩니다.
 
 ## 문제 해결
 
@@ -68,8 +70,8 @@ plutil -convert xml1 -o "$app/Contents/Info.plist" - <<'JSON'
   "CFBundleExecutable": "Oscilloscope",
   "CFBundlePackageType": "APPL",
   "CFBundleDevelopmentRegion": "en",
-  "CFBundleVersion": "2",
-  "CFBundleShortVersionString": "1.1",
+  "CFBundleVersion": "3",
+  "CFBundleShortVersionString": "1.2",
   "LSMinimumSystemVersion": "14.2",
   "LSUIElement": true,
   "NSAudioCaptureUsageDescription": "Oscilloscope analyzes system audio on this Mac to display a live spectrum. Audio is never saved or uploaded."

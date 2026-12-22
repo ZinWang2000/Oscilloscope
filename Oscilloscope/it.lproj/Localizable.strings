@@ -11,6 +11,7 @@
 "fine" = "Massima risoluzione in frequenza";
 "colors" = "Sfumature di colore";
 "size" = "Dimensioni sullo schermo";
+"opacity" = "Opacità";
 "gain" = "Guadagno dello spettro";
 "peaks" = "Indicatori di picco";
 "lock" = "Blocca posizione";

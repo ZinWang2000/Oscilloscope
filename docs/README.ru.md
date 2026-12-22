@@ -9,7 +9,7 @@ Oscilloscope показывает спектр звука на рабочем с
 
 ![84 столбца спектра с градиентом и отметками пиков](spectrum.png)
 
-[**Скачать Oscilloscope 1.1 для macOS**](https://github.com/ZinWang2000/Oscilloscope/releases/download/v1.1/Oscilloscope-1.1-Universal.dmg) · [Все версии](https://github.com/ZinWang2000/Oscilloscope/releases)
+[**Скачать Oscilloscope 1.2 для macOS**](https://github.com/ZinWang2000/Oscilloscope/releases/download/v1.2/Oscilloscope-1.2-Universal.dmg) · [Все версии](https://github.com/ZinWang2000/Oscilloscope/releases)
 
 ## Установка и первый запуск
 
@@ -38,6 +38,8 @@ Oscilloscope показывает спектр звука на рабочем с
 | Скрыть спектр | Останавливает захват и скрывает виджет. Чтобы вернуть его, выберите **Показать спектр** в строке меню. |
 
 Доступны 12 градиентов и шесть вариантов масштаба от 70 % до 200 %. Можно включать и отключать метки пиков и менять усиление спектра от −12 до +24 дБ. Громкость воспроизведения при этом остаётся прежней. На совместимых экранах частота обновления достигает 120 кадров в секунду.
+
+Выберите **Непрозрачность** в строке меню или в меню, которое открывается по щелчку правой кнопкой мыши на спектре. Перемещайте ползунок от 10 % до 100 % с шагом 1 %, чтобы сразу видеть результат. Также можно выбрать 20 %, 40 %, 60 %, 80 % или 100 %. По умолчанию установлено 100 %. Приложение запоминает последнее значение.
 
 ## Устранение неполадок
 
@@ -68,8 +70,8 @@ plutil -convert xml1 -o "$app/Contents/Info.plist" - <<'JSON'
   "CFBundleExecutable": "Oscilloscope",
   "CFBundlePackageType": "APPL",
   "CFBundleDevelopmentRegion": "en",
-  "CFBundleVersion": "2",
-  "CFBundleShortVersionString": "1.1",
+  "CFBundleVersion": "3",
+  "CFBundleShortVersionString": "1.2",
   "LSMinimumSystemVersion": "14.2",
   "LSUIElement": true,
   "NSAudioCaptureUsageDescription": "Oscilloscope analyzes system audio on this Mac to display a live spectrum. Audio is never saved or uploaded."

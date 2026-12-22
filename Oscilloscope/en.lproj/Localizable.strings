@@ -11,6 +11,7 @@
 "fine" = "Highest frequency resolution";
 "colors" = "Gradient colors";
 "size" = "Display size";
+"opacity" = "Opacity";
 "gain" = "Spectrum gain";
 "peaks" = "Peak markers";
 "lock" = "Lock position";

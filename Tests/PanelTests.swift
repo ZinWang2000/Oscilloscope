@@ -16,6 +16,17 @@ struct PanelTests {
         precondition(!saved.floating && !saved.showPeaks && saved.scale == 150 && saved.palette == 3 && saved.gain == 6)
         precondition(saved.fftSize == 4096 && saved.barCount == 84)
         precondition(saved.language == nil)
+        precondition(defaults.opacity == 100 && saved.opacity == 100)
+        for invalid in ["9", "101", "50.5", "null", #""60""#, "false"] {
+            let fallback = try decode(#"{"opacity":\#(invalid),"gain":6,"locked":true}"#)
+            precondition(fallback.opacity == 100 && fallback.gain == 6 && fallback.locked)
+        }
+        for percent in 10...100 {
+            var selection = saved
+            selection.opacity = percent
+            let restored = try JSONDecoder().decode(Settings.self, from: JSONEncoder().encode(selection))
+            precondition(restored.opacity == percent && restored.origin == saved.origin && restored.passThrough)
+        }
         let unknown = try decode(#"{"language":"unknown","barCount":96,"locked":true}"#)
         precondition(unknown.language == nil && unknown.barCount == 96 && unknown.locked)
         var localized = saved
@@ -61,9 +72,46 @@ struct PanelTests {
         print("Passed FFT size and bar count migration, persistence and independent fallback")
     }
 
+    static func testOpacity() {
+        var config = Settings()
+        let panel = SpectrumPanel(settings: config)
+        let view = panel.spectrum
+        let bitmap = NSBitmapImageRep(bitmapDataPlanes: nil, pixelsWide: Int(view.bounds.width * 2),
+            pixelsHigh: Int(view.bounds.height * 2), bitsPerSample: 8, samplesPerPixel: 4,
+            hasAlpha: true, isPlanar: false, colorSpaceName: .deviceRGB, bytesPerRow: 0, bitsPerPixel: 0)!
+        bitmap.size = view.bounds.size
+        NSGraphicsContext.saveGraphicsState()
+        defer { NSGraphicsContext.restoreGraphicsState() }
+        NSGraphicsContext.current = NSGraphicsContext(bitmapImageRep: bitmap)
+
+        // Scan through a bar without assuming an exact height or peak position.
+        let x = bitmap.pixelsWide / (2 * view.analyzer.bandCount)
+        let alphaStep: CGFloat = 1 / 255
+        for pass in [false, true] {
+            config.passThrough = pass
+            for percent in [100, 10, 37, 80] {
+                config.opacity = percent
+                panel.apply(config)
+                precondition(panel.alphaValue == 1 && panel.ignoresMouseEvents == pass)
+                view.draw(view.bounds)
+                let alpha = (0..<bitmap.pixelsHigh).map { bitmap.colorAt(x: x, y: $0)!.alphaComponent }
+                let background = alpha.min()!
+                precondition(abs(background - (pass ? 0 : alphaStep)) < alphaStep / 2)
+                let strokes = alpha.split { $0 <= 2 * alphaStep }
+                precondition(strokes.count == 2)
+                for stroke in strokes {
+                    // Allow for the one-step hit surface and rounding to 8-bit alpha.
+                    precondition(abs(stroke.max()! - CGFloat(percent) / 100) <= 2 * alphaStep)
+                }
+            }
+        }
+        print("Passed opacity persistence, bar and peak rendering, and click-through hit surface")
+    }
+
     static func main() throws {
         _ = NSApplication.shared
         try testSettings()
+        testOpacity()
         var config = Settings()
         let panel = SpectrumPanel(settings: config)
         precondition(!panel.isOpaque && !panel.hasShadow && !panel.canBecomeKey)

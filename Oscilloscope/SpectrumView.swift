@@ -10,6 +10,9 @@ final class SpectrumView: NSView {
         }
     }
     var showPeaks = true { didSet { needsDisplay = true } }
+    var opacity = 100 {
+        didSet { if opacity != oldValue { needsDisplay = true } }
+    }
     var onDragEnd: (() -> Void)?
     var onClick: (() -> Void)?
     private var gradient = Palette.all[0].gradient
@@ -72,6 +75,8 @@ final class SpectrumView: NSView {
         context.saveGState()
         context.addPath(path)
         context.clip()
+        // Fade the bars and peak markers together, leaving the drag surface intact.
+        context.setAlpha(CGFloat(opacity) / 100)
         gradient.draw(in: bounds, angle: 0)
         context.restoreGState()
     }
@@ -108,6 +113,7 @@ final class SpectrumPanel: NSPanel {
             .init(rawValue: Int(CGWindowLevelForKey(.desktopIconWindow)) + 1)
         if level != desiredLevel { level = desiredLevel }
         spectrum.showPeaks = settings.showPeaks
+        spectrum.opacity = settings.opacity
         spectrum.palette = settings.palette
         spectrum.analyzer.gainDB = Float(settings.gain)
         spectrum.analyzer.configure(size: settings.fftSize, bandCount: settings.barCount)

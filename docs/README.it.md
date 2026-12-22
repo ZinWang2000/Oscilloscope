@@ -9,7 +9,7 @@ Un visualizzatore di spettro trasparente e senza bordi per Mac. Le barre si alza
 
 ![84 barre sfumate con indicatori di picco](spectrum.png)
 
-[**Scarica Oscilloscope 1.1 per macOS**](https://github.com/ZinWang2000/Oscilloscope/releases/download/v1.1/Oscilloscope-1.1-Universal.dmg) · [Tutte le versioni](https://github.com/ZinWang2000/Oscilloscope/releases)
+[**Scarica Oscilloscope 1.2 per macOS**](https://github.com/ZinWang2000/Oscilloscope/releases/download/v1.2/Oscilloscope-1.2-Universal.dmg) · [Tutte le versioni](https://github.com/ZinWang2000/Oscilloscope/releases)
 
 ## Installazione e primo avvio
 
@@ -38,6 +38,8 @@ Apri **Lingua** dalla barra dei menu oppure fai clic con il tasto destro sullo s
 | Nascondi spettro | Interrompe l’acquisizione e nasconde il widget. Scegli **Mostra spettro** dalla barra dei menu per visualizzarlo di nuovo. |
 
 Puoi scegliere tra 12 sfumature e sei dimensioni dal 70% al 200%. Mostra o nascondi gli indicatori di picco e regola il guadagno dello spettro da −12 a +24 dB senza modificare il volume di riproduzione. Sui display compatibili lo spettro si aggiorna fino a 120 volte al secondo.
+
+Scegli **Opacità** dalla barra dei menu o dal menu che si apre facendo clic con il tasto destro sullo spettro. Trascina il cursore dal 10% al 100% a passi dell’1% per vedere subito il risultato. Puoi anche selezionare direttamente il 20%, 40%, 60%, 80% o 100%. Il valore predefinito è 100%. L’app ricorda la tua ultima scelta.
 
 ## Risoluzione dei problemi
 
@@ -68,8 +70,8 @@ plutil -convert xml1 -o "$app/Contents/Info.plist" - <<'JSON'
   "CFBundleExecutable": "Oscilloscope",
   "CFBundlePackageType": "APPL",
   "CFBundleDevelopmentRegion": "en",
-  "CFBundleVersion": "2",
-  "CFBundleShortVersionString": "1.1",
+  "CFBundleVersion": "3",
+  "CFBundleShortVersionString": "1.2",
   "LSMinimumSystemVersion": "14.2",
   "LSUIElement": true,
   "NSAudioCaptureUsageDescription": "Oscilloscope analyzes system audio on this Mac to display a live spectrum. Audio is never saved or uploaded."

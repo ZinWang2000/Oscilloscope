@@ -11,6 +11,7 @@
 "fine" = "Độ phân giải tần số cao nhất";
 "colors" = "Bảng màu chuyển sắc";
 "size" = "Kích thước hiển thị";
+"opacity" = "Độ mờ đục";
 "gain" = "Độ khuếch đại phổ";
 "peaks" = "Vạch đỉnh";
 "lock" = "Khóa vị trí";

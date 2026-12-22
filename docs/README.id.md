@@ -9,7 +9,7 @@ Oscilloscope menampilkan spektrum audio di Mac dalam jendela transparan tanpa bi
 
 ![84 batang spektrum bergradasi dengan penanda puncak](spectrum.png)
 
-[**Unduh Oscilloscope 1.1 untuk macOS**](https://github.com/ZinWang2000/Oscilloscope/releases/download/v1.1/Oscilloscope-1.1-Universal.dmg) · [Semua rilis](https://github.com/ZinWang2000/Oscilloscope/releases)
+[**Unduh Oscilloscope 1.2 untuk macOS**](https://github.com/ZinWang2000/Oscilloscope/releases/download/v1.2/Oscilloscope-1.2-Universal.dmg) · [Semua rilis](https://github.com/ZinWang2000/Oscilloscope/releases)
 
 ## Instalasi dan penggunaan pertama
 
@@ -38,6 +38,8 @@ Buka **Bahasa** dari bar menu atau klik kanan pada spektrum dan pilih ikon bola 
 | Sembunyikan spektrum | Menghentikan penangkapan audio dan menyembunyikan widget. Pilih **Tampilkan spektrum** dari bar menu untuk memunculkannya kembali. |
 
 Tersedia 12 gradasi warna dan enam ukuran dari 70% hingga 200%. Anda dapat menyalakan atau mematikan penanda puncak serta mengatur penguatan spektrum dari −12 hingga +24 dB tanpa mengubah volume pemutaran. Pada layar yang kompatibel, laju bingkai bisa mencapai 120 FPS.
+
+Pilih **Opasitas** dari bar menu atau klik kanan pada spektrum untuk membuka opsi ini. Gunakan penggeser untuk mengatur opasitas dari 10% hingga 100% dengan interval 1%. Hasilnya langsung terlihat. Anda juga dapat memilih 20%, 40%, 60%, 80%, atau 100%. Nilai awalnya 100%. Aplikasi mengingat pilihan terakhir Anda.
 
 ## Pemecahan masalah
 
@@ -68,8 +70,8 @@ plutil -convert xml1 -o "$app/Contents/Info.plist" - <<'JSON'
   "CFBundleExecutable": "Oscilloscope",
   "CFBundlePackageType": "APPL",
   "CFBundleDevelopmentRegion": "en",
-  "CFBundleVersion": "2",
-  "CFBundleShortVersionString": "1.1",
+  "CFBundleVersion": "3",
+  "CFBundleShortVersionString": "1.2",
   "LSMinimumSystemVersion": "14.2",
   "LSUIElement": true,
   "NSAudioCaptureUsageDescription": "Oscilloscope analyzes system audio on this Mac to display a live spectrum. Audio is never saved or uploaded."

@@ -9,7 +9,7 @@ Oscilloscope zeigt das Audiospektrum auf deinem Mac in einem transparenten, rahm
 
 ![84 farbige Balken mit Farbverlauf und Spitzenmarkierungen](spectrum.png)
 
-[**Oscilloscope 1.1 für macOS laden**](https://github.com/ZinWang2000/Oscilloscope/releases/download/v1.1/Oscilloscope-1.1-Universal.dmg) · [Alle Versionen](https://github.com/ZinWang2000/Oscilloscope/releases)
+[**Oscilloscope 1.2 für macOS laden**](https://github.com/ZinWang2000/Oscilloscope/releases/download/v1.2/Oscilloscope-1.2-Universal.dmg) · [Alle Versionen](https://github.com/ZinWang2000/Oscilloscope/releases)
 
 ## Installation und erste Schritte
 
@@ -38,6 +38,8 @@ Oscilloscope zeigt das Audiospektrum auf deinem Mac in einem transparenten, rahm
 | Spektrum ausblenden | Stoppt die Erfassung und blendet das Spektrum aus. Wähle in der Menüleiste **Spektrum einblenden**, um es wieder anzuzeigen. |
 
 Wähle aus 12 Farbverläufen und sechs Größen von 70 % bis 200 %. Du kannst die Spitzenwerte markieren lassen und die Verstärkung der Anzeige von −12 bis +24 dB ändern. Die Wiedergabelautstärke bleibt gleich. Auf geeigneten Bildschirmen sind bis zu 120 Bilder pro Sekunde möglich.
+
+Wähle **Deckkraft** über die Menüleiste oder im Kontextmenü des Spektrums. Mit dem Regler kannst du die Deckkraft in Schritten von 1 % zwischen 10 % und 100 % einstellen. Die Änderung ist sofort sichtbar. Du kannst auch direkt 20 %, 40 %, 60 %, 80 % oder 100 % wählen. Die Voreinstellung ist 100 %. Die App merkt sich deine letzte Auswahl.
 
 ## Fehlerbehebung
 
@@ -68,8 +70,8 @@ plutil -convert xml1 -o "$app/Contents/Info.plist" - <<'JSON'
   "CFBundleExecutable": "Oscilloscope",
   "CFBundlePackageType": "APPL",
   "CFBundleDevelopmentRegion": "en",
-  "CFBundleVersion": "2",
-  "CFBundleShortVersionString": "1.1",
+  "CFBundleVersion": "3",
+  "CFBundleShortVersionString": "1.2",
   "LSMinimumSystemVersion": "14.2",
   "LSUIElement": true,
   "NSAudioCaptureUsageDescription": "Oscilloscope analyzes system audio on this Mac to display a live spectrum. Audio is never saved or uploaded."

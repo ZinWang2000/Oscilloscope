@@ -13,6 +13,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     var settings = Settings.load()
+    private var hasUnsavedOpacity = false
     private(set) lazy var panel = SpectrumPanel(settings: settings)
     private lazy var item = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
     private let capture = AudioCapture()
@@ -63,6 +64,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
     }
 
     func applicationWillTerminate(_ notification: Notification) {
+        saveOpacityIfNeeded()
         link?.invalidate()
         link = nil
         stop()
@@ -235,6 +237,22 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         idleFor = active ? 0 : idleFor + dt
         if idle && active { setFrameRate(idle: false) }
         if !idle && idleFor > 1 { setFrameRate(idle: true) }
+    }
+
+    func setOpacity(_ value: Int, preview: Bool = false) {
+        guard Settings.opacityRange.contains(value) else { return }
+        if settings.opacity != value {
+            settings.opacity = value
+            panel.spectrum.opacity = value
+            hasUnsavedOpacity = true
+        }
+        if !preview { saveOpacityIfNeeded() }
+    }
+
+    func saveOpacityIfNeeded() {
+        guard hasUnsavedOpacity else { return }
+        settings.save()
+        hasUnsavedOpacity = false
     }
 
     func applySettings() {

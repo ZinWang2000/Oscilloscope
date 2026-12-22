@@ -9,7 +9,7 @@ Um visualizador de espectro transparente e sem moldura para o Mac. As barras sob
 
 ![84 barras em degradê com marcadores de pico](spectrum.png)
 
-[**Descarregar o Oscilloscope 1.1 para macOS**](https://github.com/ZinWang2000/Oscilloscope/releases/download/v1.1/Oscilloscope-1.1-Universal.dmg) · [Todas as versões](https://github.com/ZinWang2000/Oscilloscope/releases)
+[**Descarregar o Oscilloscope 1.2 para macOS**](https://github.com/ZinWang2000/Oscilloscope/releases/download/v1.2/Oscilloscope-1.2-Universal.dmg) · [Todas as versões](https://github.com/ZinWang2000/Oscilloscope/releases)
 
 ## Instalação e primeiros passos
 
@@ -38,6 +38,8 @@ Abra **Idioma** na barra de menus ou clique com o botão direito do rato no espe
 | Ocultar o espectro | Interrompe a captura e oculta o widget. Escolha **Mostrar o espectro** na barra de menus para voltar a vê-lo. |
 
 Escolha entre 12 gradientes e seis tamanhos de 70% a 200%. Pode mostrar ou ocultar os marcadores de picos e ajustar o ganho do espectro entre −12 e +24 dB sem alterar o volume de reprodução. Em ecrãs compatíveis, o espectro é atualizado até 120 vezes por segundo.
+
+Escolha **Opacidade** na barra de menus ou no menu que aparece ao clicar com o botão direito do rato no espectro. Arraste o nivelador de 10% a 100% em intervalos de 1% para ver o resultado em tempo real. Também pode escolher diretamente 20%, 40%, 60%, 80% ou 100%. O valor predefinido é 100%. A aplicação guarda a última escolha.
 
 ## Resolução de problemas
 
@@ -68,8 +70,8 @@ plutil -convert xml1 -o "$app/Contents/Info.plist" - <<'JSON'
   "CFBundleExecutable": "Oscilloscope",
   "CFBundlePackageType": "APPL",
   "CFBundleDevelopmentRegion": "en",
-  "CFBundleVersion": "2",
-  "CFBundleShortVersionString": "1.1",
+  "CFBundleVersion": "3",
+  "CFBundleShortVersionString": "1.2",
   "LSMinimumSystemVersion": "14.2",
   "LSUIElement": true,
   "NSAudioCaptureUsageDescription": "Oscilloscope analyzes system audio on this Mac to display a live spectrum. Audio is never saved or uploaded."
