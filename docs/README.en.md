@@ -5,9 +5,11 @@
   <a href="README.pt.md">Português</a> · <a href="README.it.md">Italiano</a> · <a href="README.ru.md">Русский</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.th.md">ไทย</a> · <a href="README.vi.md">Tiếng Việt</a>
 </p>
 
-A transparent, borderless spectrum visualizer for the Mac. Bars rise from a shared baseline with bass on the left and treble on the right. Peak markers linger briefly, then drift back down.
+<p align="center">Oscilloscope is a transparent, borderless audio spectrum widget for the macOS desktop.</p>
 
-![84 gradient bars with peak markers above each bar](spectrum.png)
+[![160 gradient bars respond to “テトリス” as the peak markers drift down](spectrum-demo.png)](oscilloscope-demo.mp4)
+
+<p align="center"><a href="oscilloscope-demo.mp4"><strong>▶ Watch the full demo</strong></a> · <em>Recorded while playing <a href="https://youtu.be/Soy4jGPHr3g?si=1__t7mAdfNQ0w5Zn">“テトリス”</a> · About 1 min · No audio</em></p>
 
 [**Download Oscilloscope 1.2 for macOS**](https://github.com/ZinWang2000/Oscilloscope/releases/download/v1.2/Oscilloscope-1.2-Universal.dmg) · [All releases](https://github.com/ZinWang2000/Oscilloscope/releases)
 
@@ -107,3 +109,5 @@ xcrun swiftc -swift-version 5 Oscilloscope/Localization.swift Tests/Localization
 ## License
 
 Oscilloscope is licensed under the [Apache License 2.0](../LICENSE).
+
+> *The open source license applies only to the software. It does not cover the song [“テトリス”](https://youtu.be/Soy4jGPHr3g?si=1__t7mAdfNQ0w5Zn) played during the recording of the demo above. Please support its creator, **柊マグネタイト**.*

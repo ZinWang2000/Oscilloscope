@@ -5,9 +5,11 @@
   <a href="README.pt.md">Português</a> · <a href="README.it.md">Italiano</a> · <a href="README.ru.md">Русский</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.th.md">ไทย</a> · <a href="README.vi.md">Tiếng Việt</a>
 </p>
 
-Mac 데스크탑에 테두리 없이 투명한 오디오 스펙트럼을 표시합니다. 왼쪽의 저음부터 오른쪽의 고음까지, 소리에 맞춰 막대가 같은 기준선에서 위로 솟아오릅니다. 막대 위의 피크 표시선은 최고점에 잠시 머물렀다가 천천히 내려옵니다.
+<p align="center">Oscilloscope는 테두리 없이 투명한 macOS 데스크탑용 오디오 스펙트럼 위젯입니다.</p>
 
-![아래쪽이 정렬된 그라디언트 막대 84개와 각 막대의 피크 표시](spectrum.png)
+[![「テトリス」에 맞춰 오르내리는 그라데이션 막대 160개와 천천히 내려오는 피크 표시선](spectrum-demo.png)](oscilloscope-demo.mp4)
+
+<p align="center"><a href="oscilloscope-demo.mp4"><strong>▶ 전체 데모 보기</strong></a> · <em>녹화 당시 재생 곡 <a href="https://youtu.be/Soy4jGPHr3g?si=1__t7mAdfNQ0w5Zn">「テトリス」</a> · 약 1분 · 소리 없음</em></p>
 
 [**macOS용 Oscilloscope 1.2 다운로드**](https://github.com/ZinWang2000/Oscilloscope/releases/download/v1.2/Oscilloscope-1.2-Universal.dmg) · [모든 릴리스](https://github.com/ZinWang2000/Oscilloscope/releases)
 
@@ -107,3 +109,5 @@ xcrun swiftc -swift-version 5 Oscilloscope/Localization.swift Tests/Localization
 ## 라이선스
 
 Oscilloscope는 [Apache License 2.0](../LICENSE)에 따라 배포됩니다.
+
+> *이 오픈 소스 라이선스는 이 소프트웨어에만 적용되며, 위 데모 영상에 사용된 곡 [「テトリス」](https://youtu.be/Soy4jGPHr3g?si=1__t7mAdfNQ0w5Zn)에는 적용되지 않습니다. 이 곡을 만든 **柊マグネタイト** 님을 응원해 주세요.*

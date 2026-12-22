@@ -5,9 +5,11 @@
   <a href="README.pt.md">Português</a> · <a href="README.it.md">Italiano</a> · <a href="README.ru.md">Русский</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.id.md">Bahasa Indonesia</a> · <strong>ไทย</strong> · <a href="README.vi.md">Tiếng Việt</a>
 </p>
 
-Oscilloscope แสดงสเปกตรัมเสียงบนเดสก์ท็อปของ Mac ด้วยพื้นหลังโปร่งใสไร้กรอบ แท่งทุกแท่งขยับขึ้นจากเส้นฐานเดียวกัน เรียงจากเสียงทุ้มทางซ้ายไปจนถึงเสียงแหลมทางขวา ขีดแสดงค่าสูงสุดจะค้างอยู่ที่จุดสูงสุดครู่หนึ่งแล้วค่อย ๆ ลดลง
+<p align="center">Oscilloscope เป็นวิดเจ็ตแสดงสเปกตรัมเสียงแบบโปร่งใสไร้กรอบบนเดสก์ท็อป macOS</p>
 
-![แถบสเปกตรัมไล่สี 84 แถบพร้อมขีดแสดงค่าสูงสุด](spectrum.png)
+[![แถบไล่สี 160 แถบเคลื่อนไหวตามเพลง “テトリス” ขณะที่ขีดแสดงค่าสูงสุดค่อย ๆ ลดระดับลง](spectrum-demo.png)](oscilloscope-demo.mp4)
+
+<p align="center"><a href="oscilloscope-demo.mp4"><strong>▶ ดูวิดีโอสาธิตฉบับเต็ม</strong></a> · <em>บันทึกขณะเล่นเพลง <a href="https://youtu.be/Soy4jGPHr3g?si=1__t7mAdfNQ0w5Zn">“テトリス”</a> · ประมาณ 1 นาที · ไม่มีเสียง</em></p>
 
 [**ดาวน์โหลด Oscilloscope 1.2 สำหรับ macOS**](https://github.com/ZinWang2000/Oscilloscope/releases/download/v1.2/Oscilloscope-1.2-Universal.dmg) · [ดูทุกรุ่น](https://github.com/ZinWang2000/Oscilloscope/releases)
 
@@ -107,3 +109,5 @@ xcrun swiftc -swift-version 5 Oscilloscope/Localization.swift Tests/Localization
 ## สัญญาอนุญาต
 
 Oscilloscope เผยแพร่ภายใต้สัญญาอนุญาต [Apache License 2.0](../LICENSE)
+
+> *สัญญาอนุญาตโอเพนซอร์สนี้ใช้กับซอฟต์แวร์นี้เท่านั้น ไม่ครอบคลุมเพลง [“テトリス”](https://youtu.be/Soy4jGPHr3g?si=1__t7mAdfNQ0w5Zn) ที่ใช้ในวิดีโอสาธิตด้านบน ขอเชิญทุกคนร่วมสนับสนุน **柊マグネタイト** ผู้สร้างสรรค์เพลงนี้*

@@ -5,9 +5,11 @@
   <a href="README.pt.md">Português</a> · <a href="README.it.md">Italiano</a> · <a href="README.ru.md">Русский</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.th.md">ไทย</a> · <a href="README.vi.md">Tiếng Việt</a>
 </p>
 
-Oscilloscope zeigt das Audiospektrum auf deinem Mac in einem transparenten, rahmenlosen Fenster an. Die Balken wachsen von einer gemeinsamen Grundlinie aus nach oben, links die Bässe, rechts die Höhen. Kleine Striche markieren kurz die Spitzenwerte und sinken dann langsam ab.
+<p align="center">Oscilloscope ist eine transparente, rahmenlose Spektrumanzeige für den macOS-Schreibtisch.</p>
 
-![84 farbige Balken mit Farbverlauf und Spitzenmarkierungen](spectrum.png)
+[![160 Balken mit Farbverlauf bewegen sich zu „テトリス“, während die Spitzenmarkierungen langsam sinken](spectrum-demo.png)](oscilloscope-demo.mp4)
+
+<p align="center"><a href="oscilloscope-demo.mp4"><strong>▶ Ganze Demo ansehen</strong></a> · <em>Aufgenommen bei der Wiedergabe von <a href="https://youtu.be/Soy4jGPHr3g?si=1__t7mAdfNQ0w5Zn">„テトリス“</a> · Ca. 1 Min. · Ohne Ton</em></p>
 
 [**Oscilloscope 1.2 für macOS laden**](https://github.com/ZinWang2000/Oscilloscope/releases/download/v1.2/Oscilloscope-1.2-Universal.dmg) · [Alle Versionen](https://github.com/ZinWang2000/Oscilloscope/releases)
 
@@ -107,3 +109,5 @@ xcrun swiftc -swift-version 5 Oscilloscope/Localization.swift Tests/Localization
 ## Lizenz
 
 Oscilloscope steht unter der [Apache License 2.0](../LICENSE).
+
+> *Die Open-Source-Lizenz gilt nur für die Software. Sie umfasst nicht das Lied [„テトリス“](https://youtu.be/Soy4jGPHr3g?si=1__t7mAdfNQ0w5Zn), das bei der Aufnahme der Demo lief. Bitte unterstütze den Urheber **柊マグネタイト**.*

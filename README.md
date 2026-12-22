@@ -5,11 +5,11 @@
   <a href="docs/README.pt.md">Português</a> · <a href="docs/README.it.md">Italiano</a> · <a href="docs/README.ru.md">Русский</a> · <a href="docs/README.tr.md">Türkçe</a> · <a href="docs/README.id.md">Bahasa Indonesia</a> · <a href="docs/README.th.md">ไทย</a> · <a href="docs/README.vi.md">Tiếng Việt</a>
 </p>
 
-Oscilloscope 是一个透明、无边框的 macOS 桌面频谱摆件。播放音乐或视频时，左侧的柱子显示低音，右侧显示高音。每根柱子从同一条底线向上跳动，顶部的小横线会在峰值短暂停留，然后缓缓落下。
+<p align="center">Oscilloscope 是一款透明、无边框的 macOS 桌面频谱摆件</p>
 
-![84 根底部齐平的渐变频谱柱，峰值横线悬在柱顶](docs/spectrum.png)
+[![播放《テトリス》时，160 根渐变频谱柱随音乐起伏，峰值横线缓缓落下](docs/spectrum-demo.png)](docs/oscilloscope-demo.mp4)
 
-<p align="center"><em>应用根据合成测试音绘制的频谱 · 落日余晖 · 84 根 · 4096 点 FFT</em></p>
+<p align="center"><a href="docs/oscilloscope-demo.mp4"><strong>▶ 观看完整演示</strong></a> · <em>录制时播放<a href="https://youtu.be/Soy4jGPHr3g?si=1__t7mAdfNQ0w5Zn">《テトリス》</a> · 约 1 分钟 · 无声录屏</em></p>
 
 [**下载 macOS 通用版 1.2**](https://github.com/ZinWang2000/Oscilloscope/releases/download/v1.2/Oscilloscope-1.2-Universal.dmg) · [所有版本](https://github.com/ZinWang2000/Oscilloscope/releases)
 
@@ -130,3 +130,5 @@ xcrun swiftc -swift-version 5 Oscilloscope/Localization.swift Tests/Localization
 ## 许可证
 
 本项目采用 [Apache License 2.0](LICENSE) 许可。
+
+> *开源协议仅适用于本软件，不包含上方演示视频所采用的[《テトリス》](https://youtu.be/Soy4jGPHr3g?si=1__t7mAdfNQ0w5Zn)，请大家去支持作者「**柊マグネタイト**」*

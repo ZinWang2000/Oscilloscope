@@ -5,9 +5,11 @@
   <a href="README.pt.md">Português</a> · <a href="README.it.md">Italiano</a> · <a href="README.ru.md">Русский</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.th.md">ไทย</a> · <a href="README.vi.md">Tiếng Việt</a>
 </p>
 
-Oscilloscope 是一款透明、無邊框的 macOS 桌面頻譜小工具。播放音樂或影片時，低音在左，高音在右。所有頻譜柱從同一條底線往上跳動，頂端的峰值標記會短暫停留，再緩緩落下。
+<p align="center">Oscilloscope 是一款透明、無邊框的 macOS 桌面頻譜小工具</p>
 
-![84 根底部對齊的漸層頻譜柱，頂端顯示峰值標記](spectrum.png)
+[![播放《テトリス》時，160 根漸層頻譜柱隨音樂起伏，峰值橫線緩緩落下](spectrum-demo.png)](oscilloscope-demo.mp4)
+
+<p align="center"><a href="oscilloscope-demo.mp4"><strong>▶ 觀看完整示範</strong></a> · <em>錄製時播放<a href="https://youtu.be/Soy4jGPHr3g?si=1__t7mAdfNQ0w5Zn">《テトリス》</a> · 約 1 分鐘 · 無聲錄影</em></p>
 
 [**下載 macOS 通用版 1.2**](https://github.com/ZinWang2000/Oscilloscope/releases/download/v1.2/Oscilloscope-1.2-Universal.dmg) · [所有版本](https://github.com/ZinWang2000/Oscilloscope/releases)
 
@@ -107,3 +109,5 @@ xcrun swiftc -swift-version 5 Oscilloscope/Localization.swift Tests/Localization
 ## 授權條款
 
 本專案採用 [Apache License 2.0](../LICENSE) 授權。
+
+> *本開放原始碼授權條款僅適用於本軟體，不涵蓋上方示範影片中使用的歌曲[《テトリス》](https://youtu.be/Soy4jGPHr3g?si=1__t7mAdfNQ0w5Zn)。請大家支持創作者「**柊マグネタイト**」！*

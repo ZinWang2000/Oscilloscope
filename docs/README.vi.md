@@ -5,9 +5,11 @@
   <a href="README.pt.md">Português</a> · <a href="README.it.md">Italiano</a> · <a href="README.ru.md">Русский</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.th.md">ไทย</a> · <strong>Tiếng Việt</strong>
 </p>
 
-Oscilloscope hiển thị phổ âm thanh trên màn hình nền của máy Mac trong một cửa sổ trong suốt, không viền. Các cột nhô lên từ cùng một đường đáy, với âm trầm ở bên trái và âm cao ở bên phải. Vạch đỉnh dừng lại một lát ở điểm cao nhất rồi từ từ hạ xuống.
+<p align="center">Oscilloscope là tiện ích trong suốt, không viền, hiển thị phổ âm thanh trên màn hình nền macOS.</p>
 
-![84 cột phổ âm chuyển màu với các vạch đánh dấu đỉnh](spectrum.png)
+[![160 cột chuyển màu nhấp nhô theo “テトリス” trong khi các vạch đánh dấu đỉnh từ từ hạ xuống](spectrum-demo.png)](oscilloscope-demo.mp4)
+
+<p align="center"><a href="oscilloscope-demo.mp4"><strong>▶ Xem toàn bộ video</strong></a> · <em>Quay khi đang phát <a href="https://youtu.be/Soy4jGPHr3g?si=1__t7mAdfNQ0w5Zn">“テトリス”</a> · Khoảng 1 phút · Không có âm thanh</em></p>
 
 [**Tải Oscilloscope 1.2 cho macOS**](https://github.com/ZinWang2000/Oscilloscope/releases/download/v1.2/Oscilloscope-1.2-Universal.dmg) · [Tất cả phiên bản](https://github.com/ZinWang2000/Oscilloscope/releases)
 
@@ -107,3 +109,5 @@ xcrun swiftc -swift-version 5 Oscilloscope/Localization.swift Tests/Localization
 ## Giấy phép
 
 Oscilloscope được phát hành theo giấy phép [Apache License 2.0](../LICENSE).
+
+> *Giấy phép mã nguồn mở này chỉ áp dụng cho phần mềm, không áp dụng cho bài hát [“テトリス”](https://youtu.be/Soy4jGPHr3g?si=1__t7mAdfNQ0w5Zn) được dùng trong video minh họa ở trên. Hãy ủng hộ tác giả **柊マグネタイト** nhé!*

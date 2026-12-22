@@ -5,9 +5,11 @@
   <a href="README.pt.md">Português</a> · <a href="README.it.md">Italiano</a> · <a href="README.ru.md">Русский</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.th.md">ไทย</a> · <a href="README.vi.md">Tiếng Việt</a>
 </p>
 
-Mac のデスクトップに、枠のない透明なスペクトラムを表示します。左端の低音から右端の高音まで、音に合わせてバーが同じ基準線から伸びます。ピークを示す短い横線は、頂点で少し止まってからゆっくりと下がります。
+<p align="center">Oscilloscope は、macOS のデスクトップに音声スペクトラムを表示する、透明で枠のないウィジェットです。</p>
 
-![下端を揃えたグラデーションのバー84本とピークマーカー](spectrum.png)
+[![「テトリス」に合わせて上下する160本のグラデーションバーと、ゆっくり下がるピークマーカー](spectrum-demo.png)](oscilloscope-demo.mp4)
+
+<p align="center"><a href="oscilloscope-demo.mp4"><strong>▶ デモ全編を見る</strong></a> · <em>録画時の再生曲<a href="https://youtu.be/Soy4jGPHr3g?si=1__t7mAdfNQ0w5Zn">「テトリス」</a> · 約1分 · 音声なし</em></p>
 
 [**macOS 版 Oscilloscope 1.2 をダウンロード**](https://github.com/ZinWang2000/Oscilloscope/releases/download/v1.2/Oscilloscope-1.2-Universal.dmg) · [すべてのリリース](https://github.com/ZinWang2000/Oscilloscope/releases)
 
@@ -107,3 +109,5 @@ xcrun swiftc -swift-version 5 Oscilloscope/Localization.swift Tests/Localization
 ## ライセンス
 
 Oscilloscope は [Apache License 2.0](../LICENSE) のもとで公開されています。
+
+> *このオープンソースライセンスは本ソフトウェアにのみ適用されます。上のデモ動画で使用した楽曲[「テトリス」](https://youtu.be/Soy4jGPHr3g?si=1__t7mAdfNQ0w5Zn)は対象外です。作者の **柊マグネタイト** さんをぜひ応援してください。*

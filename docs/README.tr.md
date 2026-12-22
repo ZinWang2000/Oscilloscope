@@ -5,9 +5,11 @@
   <a href="README.pt.md">Português</a> · <a href="README.it.md">Italiano</a> · <a href="README.ru.md">Русский</a> · <strong>Türkçe</strong> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.th.md">ไทย</a> · <a href="README.vi.md">Tiếng Việt</a>
 </p>
 
-Oscilloscope, Mac’inizdeki ses spektrumunu saydam ve çerçevesiz bir pencerede gösterir. Çubuklar aynı çizgiden yükselir. Baslar solda, tizler sağda yer alır. Tepe işaretleri kısa bir süre yukarıda kalır, ardından yavaşça aşağı iner.
+<p align="center">Oscilloscope, macOS masaüstü için saydam ve çerçevesiz bir ses spektrumu görselleştiricisidir.</p>
 
-![Renk geçişli 84 çubuk ve tepe işaretleri](spectrum.png)
+[![160 renk geçişli çubuk “テトリス” ile hareket ederken tepe işaretleri yavaşça alçalıyor](spectrum-demo.png)](oscilloscope-demo.mp4)
+
+<p align="center"><a href="oscilloscope-demo.mp4"><strong>▶ Demonun tamamını izle</strong></a> · <em>Kayıt sırasında <a href="https://youtu.be/Soy4jGPHr3g?si=1__t7mAdfNQ0w5Zn">“テトリス”</a> çalıyordu · Yaklaşık 1 dk · Sessiz</em></p>
 
 [**macOS için Oscilloscope 1.2’i indirin**](https://github.com/ZinWang2000/Oscilloscope/releases/download/v1.2/Oscilloscope-1.2-Universal.dmg) · [Tüm sürümler](https://github.com/ZinWang2000/Oscilloscope/releases)
 
@@ -107,3 +109,5 @@ xcrun swiftc -swift-version 5 Oscilloscope/Localization.swift Tests/Localization
 ## Lisans
 
 Oscilloscope, [Apache License 2.0](../LICENSE) kapsamında dağıtılmaktadır.
+
+> *Bu açık kaynak lisansı yalnızca yazılımı kapsar. Yukarıdaki demo kaydedilirken çalan [“テトリス”](https://youtu.be/Soy4jGPHr3g?si=1__t7mAdfNQ0w5Zn) adlı parça lisans kapsamı dışındadır. Lütfen parçanın bestecisi **柊マグネタイト** adlı sanatçıya destek olun.*

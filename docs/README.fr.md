@@ -5,9 +5,11 @@
   <a href="README.pt.md">Português</a> · <a href="README.it.md">Italiano</a> · <a href="README.ru.md">Русский</a> · <a href="README.tr.md">Türkçe</a> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.th.md">ไทย</a> · <a href="README.vi.md">Tiếng Việt</a>
 </p>
 
-Visualisez le spectre audio de votre Mac directement sur le bureau, sans fond ni bordure. Les barres partent d’une même ligne, avec les graves à gauche et les aigus à droite. Les repères de crête restent un instant en place avant de redescendre doucement.
+<p align="center">Oscilloscope est un visualiseur de spectre audio transparent et sans bordure pour le bureau de macOS.</p>
 
-![84 barres en dégradé surmontées de repères de crête](spectrum.png)
+[![160 barres en dégradé réagissent au morceau « テトリス » tandis que les repères de crête redescendent doucement](spectrum-demo.png)](oscilloscope-demo.mp4)
+
+<p align="center"><a href="oscilloscope-demo.mp4"><strong>▶ Voir la démo complète</strong></a> · <em><a href="https://youtu.be/Soy4jGPHr3g?si=1__t7mAdfNQ0w5Zn">« テトリス »</a> jouait pendant l’enregistrement · Environ 1 min · Sans son</em></p>
 
 [**Télécharger Oscilloscope 1.2 pour macOS**](https://github.com/ZinWang2000/Oscilloscope/releases/download/v1.2/Oscilloscope-1.2-Universal.dmg) · [Toutes les versions](https://github.com/ZinWang2000/Oscilloscope/releases)
 
@@ -107,3 +109,5 @@ xcrun swiftc -swift-version 5 Oscilloscope/Localization.swift Tests/Localization
 ## Licence
 
 Oscilloscope est distribué sous la licence [Apache License 2.0](../LICENSE).
+
+> *La licence open source s’applique uniquement au logiciel. Elle ne couvre pas le morceau [« テトリス »](https://youtu.be/Soy4jGPHr3g?si=1__t7mAdfNQ0w5Zn) joué pendant l’enregistrement de la démo ci-dessus. Soutenez son auteur, **柊マグネタイト**.*

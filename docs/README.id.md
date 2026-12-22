@@ -5,9 +5,11 @@
   <a href="README.pt.md">Português</a> · <a href="README.it.md">Italiano</a> · <a href="README.ru.md">Русский</a> · <a href="README.tr.md">Türkçe</a> · <strong>Bahasa Indonesia</strong> · <a href="README.th.md">ไทย</a> · <a href="README.vi.md">Tiếng Việt</a>
 </p>
 
-Oscilloscope menampilkan spektrum audio di Mac dalam jendela transparan tanpa bingkai. Batang-batangnya naik dari garis dasar yang sama, dengan nada rendah di kiri dan nada tinggi di kanan. Penanda puncak bertahan sejenak sebelum turun perlahan.
+<p align="center">Oscilloscope adalah widget spektrum audio transparan tanpa bingkai untuk desktop macOS.</p>
 
-![84 batang spektrum bergradasi dengan penanda puncak](spectrum.png)
+[![160 batang bergradasi bergerak mengikuti “テトリス” sementara penanda puncak turun perlahan](spectrum-demo.png)](oscilloscope-demo.mp4)
+
+<p align="center"><a href="oscilloscope-demo.mp4"><strong>▶ Tonton demo lengkap</strong></a> · <em>Direkam saat <a href="https://youtu.be/Soy4jGPHr3g?si=1__t7mAdfNQ0w5Zn">“テトリス”</a> diputar · Sekitar 1 menit · Tanpa suara</em></p>
 
 [**Unduh Oscilloscope 1.2 untuk macOS**](https://github.com/ZinWang2000/Oscilloscope/releases/download/v1.2/Oscilloscope-1.2-Universal.dmg) · [Semua rilis](https://github.com/ZinWang2000/Oscilloscope/releases)
 
@@ -107,3 +109,5 @@ xcrun swiftc -swift-version 5 Oscilloscope/Localization.swift Tests/Localization
 ## Lisensi
 
 Oscilloscope menggunakan lisensi [Apache License 2.0](../LICENSE).
+
+> *Lisensi sumber terbuka ini hanya berlaku untuk perangkat lunak ini dan tidak mencakup lagu [“テトリス”](https://youtu.be/Soy4jGPHr3g?si=1__t7mAdfNQ0w5Zn) yang digunakan dalam video demo di atas. Mari dukung pencipta lagu ini, **柊マグネタイト**!*

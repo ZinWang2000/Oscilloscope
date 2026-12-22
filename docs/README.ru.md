@@ -5,9 +5,11 @@
   <a href="README.pt.md">Português</a> · <a href="README.it.md">Italiano</a> · <strong>Русский</strong> · <a href="README.tr.md">Türkçe</a> · <a href="README.id.md">Bahasa Indonesia</a> · <a href="README.th.md">ไทย</a> · <a href="README.vi.md">Tiếng Việt</a>
 </p>
 
-Oscilloscope показывает спектр звука на рабочем столе Mac в прозрачном окне без рамки. Столбцы поднимаются от общей линии. Слева видны низкие частоты, справа — высокие. Метки пиков ненадолго задерживаются в верхних точках, а затем плавно опускаются.
+<p align="center">Oscilloscope — прозрачный визуализатор звукового спектра без рамки для рабочего стола macOS.</p>
 
-![84 столбца спектра с градиентом и отметками пиков](spectrum.png)
+[![160 градиентных столбцов движутся в такт «テトリス», а отметки пиков плавно опускаются](spectrum-demo.png)](oscilloscope-demo.mp4)
+
+<p align="center"><a href="oscilloscope-demo.mp4"><strong>▶ Смотреть демо целиком</strong></a> · <em>Во время записи играла <a href="https://youtu.be/Soy4jGPHr3g?si=1__t7mAdfNQ0w5Zn">«テトリス»</a> · Около минуты · Без звука</em></p>
 
 [**Скачать Oscilloscope 1.2 для macOS**](https://github.com/ZinWang2000/Oscilloscope/releases/download/v1.2/Oscilloscope-1.2-Universal.dmg) · [Все версии](https://github.com/ZinWang2000/Oscilloscope/releases)
 
@@ -107,3 +109,5 @@ xcrun swiftc -swift-version 5 Oscilloscope/Localization.swift Tests/Localization
 ## Лицензия
 
 Oscilloscope распространяется на условиях лицензии [Apache License 2.0](../LICENSE).
+
+> *Открытая лицензия распространяется только на программу. Она не охватывает композицию [«テトリス»](https://youtu.be/Soy4jGPHr3g?si=1__t7mAdfNQ0w5Zn), которая звучала во время записи деморолика выше. Поддержите автора композиции **柊マグネタイト**.*
