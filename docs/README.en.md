@@ -11,7 +11,7 @@
 
 <p align="center"><a href="demo.md"><strong>▶ Watch the full demo</strong></a> · <em>Recorded while playing <a href="https://youtu.be/Soy4jGPHr3g?si=1__t7mAdfNQ0w5Zn">“テトリス”</a> · About 1 min · No audio</em></p>
 
-[**Download Oscilloscope 1.2 for macOS**](https://github.com/ZinWang2000/Oscilloscope/releases/download/v1.2/Oscilloscope-1.2-Universal.dmg) · [All releases](https://github.com/ZinWang2000/Oscilloscope/releases)
+[**Download Oscilloscope 1.3 for macOS**](https://github.com/ZinWang2000/Oscilloscope/releases/download/v1.3/Oscilloscope-1.3-Universal.dmg) · [All releases](https://github.com/ZinWang2000/Oscilloscope/releases)
 
 ## Install and get started
 
@@ -43,6 +43,10 @@ Choose from 12 gradients and six sizes from 70% to 200%. Toggle peak markers or 
 
 Choose **Opacity** from the menu bar or by right-clicking the spectrum. Drag the slider from 10% to 100% in 1% steps to preview changes in real time, or pick 20%, 40%, 60%, 80% or 100%. The default is 100%. The app remembers your choice between launches.
 
+Open **Spectrum interpolation** from the menu bar or by right-clicking the spectrum. **High-precision interpolation** is on by default. You can switch to **Linear interpolation** or **Off**. Changes take effect immediately and persist across launches.
+
+If neighboring bars tend to move together, interpolation makes changes in the bass easier to see. It applies only to bars narrower than the spacing between FFT bins. Other bars and the analysis window duration stay the same.
+
 ## Troubleshooting
 
 **No movement?** Check the capture status at the top of the menu. Select **Resume capture** if paused. Open **System audio permissions…**, allow recording for Oscilloscope, then select **Reconnect audio**. Relaunch if macOS requests it. Reconnect after changing audio devices or waking your Mac if necessary.
@@ -72,8 +76,8 @@ plutil -convert xml1 -o "$app/Contents/Info.plist" - <<'JSON'
   "CFBundleExecutable": "Oscilloscope",
   "CFBundlePackageType": "APPL",
   "CFBundleDevelopmentRegion": "en",
-  "CFBundleVersion": "3",
-  "CFBundleShortVersionString": "1.2",
+  "CFBundleVersion": "4",
+  "CFBundleShortVersionString": "1.3",
   "LSMinimumSystemVersion": "14.2",
   "LSUIElement": true,
   "NSAudioCaptureUsageDescription": "Oscilloscope analyzes system audio on this Mac to display a live spectrum. Audio is never saved or uploaded."

@@ -11,7 +11,7 @@
 
 <p align="center"><a href="demo.md"><strong>▶ デモ全編を見る</strong></a> · <em>録画時の再生曲<a href="https://youtu.be/Soy4jGPHr3g?si=1__t7mAdfNQ0w5Zn">「テトリス」</a> · 約1分 · 音声なし</em></p>
 
-[**macOS 版 Oscilloscope 1.2 をダウンロード**](https://github.com/ZinWang2000/Oscilloscope/releases/download/v1.2/Oscilloscope-1.2-Universal.dmg) · [すべてのリリース](https://github.com/ZinWang2000/Oscilloscope/releases)
+[**macOS 版 Oscilloscope 1.3 をダウンロード**](https://github.com/ZinWang2000/Oscilloscope/releases/download/v1.3/Oscilloscope-1.3-Universal.dmg) · [すべてのリリース](https://github.com/ZinWang2000/Oscilloscope/releases)
 
 ## インストールと初回起動
 
@@ -43,6 +43,8 @@
 
 メニューバーまたはスペクトラムの右クリックメニューで「不透明度」を選びます。スライダーを動かすと、10% から 100% まで 1% 刻みで調整でき、変化をその場で確認できます。20%、40%、60%、80%、100% から直接選ぶこともできます。初期値は 100% で、次回の起動時にも前回の設定が引き継がれます。
 
+メニューバーまたはスペクトラムの右クリックメニューから「**スペクトラム補間**」を開きます。初期設定は「**高精度補間**」で、「**線形補間**」と「**オフ**」も選べます。変更はすぐに反映され、次回の起動時にも保持されます。低音の変化を見やすくするため、表示する帯域幅が FFT の周波数間隔より狭いバーだけを補間します。他のバーの表示や分析窓の長さは変わりません。
+
 ## トラブルシューティング
 
 **スペクトラムが動かない場合**　メニュー上部の取り込み状況を確認し、一時停止中なら「**取り込みを再開**」を選びます。「**システムオーディオの録音権限…**」から Oscilloscope に録音を許可し、「**オーディオに再接続**」を選びます。macOS の指示があればアプリを開き直してください。オーディオ機器の切り替え後やスリープ解除後に反応しない場合も、再接続をお試しください。
@@ -72,8 +74,8 @@ plutil -convert xml1 -o "$app/Contents/Info.plist" - <<'JSON'
   "CFBundleExecutable": "Oscilloscope",
   "CFBundlePackageType": "APPL",
   "CFBundleDevelopmentRegion": "en",
-  "CFBundleVersion": "3",
-  "CFBundleShortVersionString": "1.2",
+  "CFBundleVersion": "4",
+  "CFBundleShortVersionString": "1.3",
   "LSMinimumSystemVersion": "14.2",
   "LSUIElement": true,
   "NSAudioCaptureUsageDescription": "Oscilloscope analyzes system audio on this Mac to display a live spectrum. Audio is never saved or uploaded."

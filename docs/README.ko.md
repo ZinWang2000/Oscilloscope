@@ -11,7 +11,7 @@
 
 <p align="center"><a href="demo.md"><strong>▶ 전체 데모 보기</strong></a> · <em>녹화 당시 재생 곡 <a href="https://youtu.be/Soy4jGPHr3g?si=1__t7mAdfNQ0w5Zn">「テトリス」</a> · 약 1분 · 소리 없음</em></p>
 
-[**macOS용 Oscilloscope 1.2 다운로드**](https://github.com/ZinWang2000/Oscilloscope/releases/download/v1.2/Oscilloscope-1.2-Universal.dmg) · [모든 릴리스](https://github.com/ZinWang2000/Oscilloscope/releases)
+[**macOS용 Oscilloscope 1.3 다운로드**](https://github.com/ZinWang2000/Oscilloscope/releases/download/v1.3/Oscilloscope-1.3-Universal.dmg) · [모든 릴리스](https://github.com/ZinWang2000/Oscilloscope/releases)
 
 ## 설치 및 시작하기
 
@@ -43,6 +43,8 @@
 
 메뉴 막대에서 **불투명도**를 선택하거나 스펙트럼을 마우스 오른쪽 버튼으로 클릭해 같은 항목을 선택하세요. 슬라이더로 10%부터 100%까지 1% 단위로 조절하면서 결과를 실시간으로 확인할 수 있습니다. 20%, 40%, 60%, 80%, 100% 중 하나를 바로 선택해도 됩니다. 기본값은 100%이며 앱을 다시 열어도 마지막 설정이 유지됩니다.
 
+메뉴 막대에서 **스펙트럼 보간**을 열거나 스펙트럼을 마우스 오른쪽 버튼으로 클릭해 같은 항목을 선택하세요. 기본값은 **고정밀 보간**이며 **선형 보간**이나 **끔**으로 바꿀 수 있습니다. 설정은 즉시 적용되고 자동으로 저장됩니다. 저음의 변화를 더 쉽게 볼 수 있도록 주파수 대역폭이 FFT의 주파수 간격보다 좁은 막대에만 보간을 적용합니다. 다른 막대의 표시와 분석 구간의 길이는 그대로 유지됩니다.
+
 ## 문제 해결
 
 **스펙트럼이 움직이지 않나요?** 메뉴 상단에서 캡처 상태를 확인하세요. 일시 정지 상태라면 **오디오 캡처 재개**를 선택하세요. **시스템 오디오 녹음 권한…** 메뉴를 열어 Oscilloscope에 녹음 권한을 허용한 다음 **오디오 다시 연결**을 선택하세요. macOS에서 요청하면 앱을 다시 여세요. 오디오 기기를 바꾸거나 Mac을 잠자기에서 깨운 후 반응이 없을 때도 오디오를 다시 연결해 보세요.
@@ -72,8 +74,8 @@ plutil -convert xml1 -o "$app/Contents/Info.plist" - <<'JSON'
   "CFBundleExecutable": "Oscilloscope",
   "CFBundlePackageType": "APPL",
   "CFBundleDevelopmentRegion": "en",
-  "CFBundleVersion": "3",
-  "CFBundleShortVersionString": "1.2",
+  "CFBundleVersion": "4",
+  "CFBundleShortVersionString": "1.3",
   "LSMinimumSystemVersion": "14.2",
   "LSUIElement": true,
   "NSAudioCaptureUsageDescription": "Oscilloscope analyzes system audio on this Mac to display a live spectrum. Audio is never saved or uploaded."

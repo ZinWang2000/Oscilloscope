@@ -42,6 +42,7 @@ enum AppLanguage: String, CaseIterable, Codable {
 
 enum Message: String, CaseIterable {
     case desktop, spectrum, resume, pause, show, hide, fft, bars, standard, fast, fine
+    case interpolation, interpolationOff, interpolationLinear, interpolationHighPrecision
     case colors, size, opacity, gain, peaks, lock, pass, passHint, floating, floatingHint, center
     case language, system, retry, privacy, quit
     case hidden, paused, connecting, waiting, quiet, playing

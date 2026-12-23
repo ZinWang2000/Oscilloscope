@@ -11,7 +11,7 @@
 
 <p align="center"><a href="demo.md"><strong>▶ Demonun tamamını izle</strong></a> · <em>Kayıt sırasında <a href="https://youtu.be/Soy4jGPHr3g?si=1__t7mAdfNQ0w5Zn">“テトリス”</a> çalıyordu · Yaklaşık 1 dk · Sessiz</em></p>
 
-[**macOS için Oscilloscope 1.2’i indirin**](https://github.com/ZinWang2000/Oscilloscope/releases/download/v1.2/Oscilloscope-1.2-Universal.dmg) · [Tüm sürümler](https://github.com/ZinWang2000/Oscilloscope/releases)
+[**macOS için Oscilloscope 1.3’ü indirin**](https://github.com/ZinWang2000/Oscilloscope/releases/download/v1.3/Oscilloscope-1.3-Universal.dmg) · [Tüm sürümler](https://github.com/ZinWang2000/Oscilloscope/releases)
 
 ## Yükleme ve ilk kullanım
 
@@ -43,6 +43,8 @@ Menü çubuğundan **Dil** menüsünü açın veya spektruma sağ tıklayıp dü
 
 Menü çubuğundan veya spektruma sağ tıkladığınızda açılan menüden **Opaklık** seçeneğini seçin. Değişiklikleri anında görmek için kaydırıcıyı %10 ile %100 arasında %1’lik adımlarla hareket ettirin. Dilerseniz doğrudan %20, %40, %60, %80 veya %100 değerlerinden birini seçin. Varsayılan değer %100’dür. Uygulama son seçiminizi hatırlar.
 
+Menü çubuğundan veya spektruma sağ tıklayarak **Spektrum enterpolasyonu** menüsünü açın. Varsayılan ayar **Yüksek hassasiyetli enterpolasyon** seçeneğidir. **Doğrusal enterpolasyon** veya **Kapalı** seçeneğini de tercih edebilirsiniz. Seçiminiz hemen etkinleşir ve kaydedilir. Baslardaki değişimleri daha görünür kılmak için yalnızca bant genişliği iki komşu FFT frekansı arasındaki farktan küçük olan çubuklara enterpolasyon uygulanır. Diğer çubuklar ve analiz penceresinin süresi değişmez.
+
 ## Sorun giderme
 
 **Çubuklar hareket etmiyor mu?** Menünün en üstünde ses yakalama durumunu kontrol edin. Duraklatılmışsa **Ses yakalamayı sürdür** seçeneğini seçin. **Sistem sesi izinleri…** bölümünü açın, Oscilloscope’a kayıt izni verin ve **Sese yeniden bağlan** seçeneğini seçin. macOS isterse uygulamayı yeniden açın. Ses aygıtını değiştirdikten veya Mac’inizi uyandırdıktan sonra gerekirse sese yeniden bağlanın.
@@ -72,8 +74,8 @@ plutil -convert xml1 -o "$app/Contents/Info.plist" - <<'JSON'
   "CFBundleExecutable": "Oscilloscope",
   "CFBundlePackageType": "APPL",
   "CFBundleDevelopmentRegion": "en",
-  "CFBundleVersion": "3",
-  "CFBundleShortVersionString": "1.2",
+  "CFBundleVersion": "4",
+  "CFBundleShortVersionString": "1.3",
   "LSMinimumSystemVersion": "14.2",
   "LSUIElement": true,
   "NSAudioCaptureUsageDescription": "Oscilloscope analyzes system audio on this Mac to display a live spectrum. Audio is never saved or uploaded."

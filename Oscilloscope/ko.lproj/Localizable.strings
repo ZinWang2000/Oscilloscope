@@ -6,6 +6,10 @@
 "hide" = "스펙트럼 가리기";
 "fft" = "FFT 크기";
 "bars" = "막대 개수";
+"interpolation" = "스펙트럼 보간";
+"interpolationOff" = "끔";
+"interpolationLinear" = "선형 보간";
+"interpolationHighPrecision" = "고정밀 보간";
 "standard" = "기본값";
 "fast" = "가장 빠른 반응";
 "fine" = "가장 높은 주파수 해상도";

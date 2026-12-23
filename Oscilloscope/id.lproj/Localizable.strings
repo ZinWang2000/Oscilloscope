@@ -6,6 +6,10 @@
 "hide" = "Sembunyikan spektrum";
 "fft" = "Ukuran FFT";
 "bars" = "Jumlah batang";
+"interpolation" = "Interpolasi spektrum";
+"interpolationOff" = "Nonaktif";
+"interpolationLinear" = "Interpolasi linear";
+"interpolationHighPrecision" = "Interpolasi presisi tinggi";
 "standard" = "Default";
 "fast" = "Respons tercepat";
 "fine" = "Resolusi frekuensi tertinggi";

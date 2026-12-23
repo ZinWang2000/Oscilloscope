@@ -116,7 +116,8 @@ final class SpectrumPanel: NSPanel {
         spectrum.opacity = settings.opacity
         spectrum.palette = settings.palette
         spectrum.analyzer.gainDB = Float(settings.gain)
-        spectrum.analyzer.configure(size: settings.fftSize, bandCount: settings.barCount)
+        spectrum.analyzer.configure(size: settings.fftSize, bandCount: settings.barCount,
+                                    interpolation: settings.interpolation)
         spectrum.needsDisplay = true
         if frame.size != settings.size {
             let anchor = CGPoint(x: frame.midX - settings.size.width / 2, y: frame.minY)

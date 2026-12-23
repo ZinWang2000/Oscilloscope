@@ -11,7 +11,7 @@
 
 <p align="center"><a href="demo.md"><strong>▶ ดูวิดีโอสาธิตฉบับเต็ม</strong></a> · <em>บันทึกขณะเล่นเพลง <a href="https://youtu.be/Soy4jGPHr3g?si=1__t7mAdfNQ0w5Zn">“テトリス”</a> · ประมาณ 1 นาที · ไม่มีเสียง</em></p>
 
-[**ดาวน์โหลด Oscilloscope 1.2 สำหรับ macOS**](https://github.com/ZinWang2000/Oscilloscope/releases/download/v1.2/Oscilloscope-1.2-Universal.dmg) · [ดูทุกรุ่น](https://github.com/ZinWang2000/Oscilloscope/releases)
+[**ดาวน์โหลด Oscilloscope 1.3 สำหรับ macOS**](https://github.com/ZinWang2000/Oscilloscope/releases/download/v1.3/Oscilloscope-1.3-Universal.dmg) · [ดูทุกรุ่น](https://github.com/ZinWang2000/Oscilloscope/releases)
 
 ## การติดตั้งและเริ่มใช้งาน
 
@@ -43,6 +43,8 @@
 
 เลือก **ความทึบ** จากแถบเมนูหรือจากเมนูที่ปรากฏเมื่อคลิกขวาที่สเปกตรัม ลากแถบเลื่อนเพื่อปรับค่าจาก 10% ถึง 100% ทีละ 1% และดูผลได้ทันที หรือเลือกค่าที่ตั้งไว้ล่วงหน้าได้ที่ 20%, 40%, 60%, 80% หรือ 100% ค่าเริ่มต้นคือ 100% แอปจะจำค่าที่เลือกล่าสุดไว้เมื่อเปิดครั้งถัดไป
 
+เปิด **การประมาณค่าในช่วงของสเปกตรัม** จากแถบเมนูหรือคลิกขวาที่สเปกตรัมแล้วเลือกเมนูนี้ ค่าเริ่มต้นคือ **ประมาณค่าในช่วงแบบความแม่นยำสูง** คุณเลือก **ประมาณค่าในช่วงเชิงเส้น** หรือ **ปิด** ได้ การเปลี่ยนแปลงมีผลทันทีและแอปจะจำตัวเลือกไว้ แอปจะประมาณค่าเฉพาะแท่งที่ครอบคลุมช่วงความถี่แคบกว่าระยะห่างระหว่างจุดความถี่ที่ติดกันของ FFT เพื่อให้เห็นการเปลี่ยนแปลงของเสียงเบสชัดขึ้น แท่งอื่น ๆ และความยาวของช่วงเวลาที่ใช้วิเคราะห์จะยังคงเดิม
+
 ## การแก้ไขปัญหา
 
 **สเปกตรัมไม่ขยับใช่ไหม?** ตรวจสอบสถานะการรับเสียงที่ด้านบนของเมนู หากหยุดไว้ชั่วคราว ให้เลือก **รับเสียงต่อ** เปิด **สิทธิ์บันทึกเสียงของระบบ…** แล้วอนุญาตให้ Oscilloscope บันทึกเสียง จากนั้นเลือก **เชื่อมต่อเสียงอีกครั้ง** หาก macOS ขอให้ปิดแล้วเปิดแอปใหม่ ให้ทำตามคำแนะนำ หากสเปกตรัมไม่ขยับหลังจากเปลี่ยนอุปกรณ์เสียงหรือปลุก Mac ให้ลองเชื่อมต่อเสียงอีกครั้ง
@@ -72,8 +74,8 @@ plutil -convert xml1 -o "$app/Contents/Info.plist" - <<'JSON'
   "CFBundleExecutable": "Oscilloscope",
   "CFBundlePackageType": "APPL",
   "CFBundleDevelopmentRegion": "en",
-  "CFBundleVersion": "3",
-  "CFBundleShortVersionString": "1.2",
+  "CFBundleVersion": "4",
+  "CFBundleShortVersionString": "1.3",
   "LSMinimumSystemVersion": "14.2",
   "LSUIElement": true,
   "NSAudioCaptureUsageDescription": "Oscilloscope analyzes system audio on this Mac to display a live spectrum. Audio is never saved or uploaded."

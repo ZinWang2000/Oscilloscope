@@ -11,7 +11,7 @@
 
 <p align="center"><a href="demo.md"><strong>▶ Tonton demo lengkap</strong></a> · <em>Direkam saat <a href="https://youtu.be/Soy4jGPHr3g?si=1__t7mAdfNQ0w5Zn">“テトリス”</a> diputar · Sekitar 1 menit · Tanpa suara</em></p>
 
-[**Unduh Oscilloscope 1.2 untuk macOS**](https://github.com/ZinWang2000/Oscilloscope/releases/download/v1.2/Oscilloscope-1.2-Universal.dmg) · [Semua rilis](https://github.com/ZinWang2000/Oscilloscope/releases)
+[**Unduh Oscilloscope 1.3 untuk macOS**](https://github.com/ZinWang2000/Oscilloscope/releases/download/v1.3/Oscilloscope-1.3-Universal.dmg) · [Semua rilis](https://github.com/ZinWang2000/Oscilloscope/releases)
 
 ## Instalasi dan penggunaan pertama
 
@@ -43,6 +43,8 @@ Tersedia 12 gradasi warna dan enam ukuran dari 70% hingga 200%. Anda dapat menya
 
 Pilih **Opasitas** dari bar menu atau klik kanan pada spektrum untuk membuka opsi ini. Gunakan penggeser untuk mengatur opasitas dari 10% hingga 100% dengan interval 1%. Hasilnya langsung terlihat. Anda juga dapat memilih 20%, 40%, 60%, 80%, atau 100%. Nilai awalnya 100%. Aplikasi mengingat pilihan terakhir Anda.
 
+Buka **Interpolasi spektrum** dari bar menu atau klik kanan pada spektrum lalu pilih opsi ini. Secara default, aplikasi menggunakan **Interpolasi presisi tinggi**. Anda juga dapat memilih **Interpolasi linear** atau **Nonaktif**. Pilihan langsung berlaku dan tersimpan otomatis. Agar perubahan pada frekuensi rendah lebih mudah terlihat, aplikasi hanya menginterpolasi batang yang rentang frekuensinya lebih sempit daripada jarak antara dua titik frekuensi FFT yang bersebelahan. Tampilan batang lain dan durasi jendela analisis tetap sama.
+
 ## Pemecahan masalah
 
 **Batang tidak bergerak?** Periksa status penangkapan audio di bagian atas menu. Jika dijeda, pilih **Lanjutkan penangkapan audio**. Buka **Izin audio sistem…**, izinkan Oscilloscope merekam audio, lalu pilih **Sambungkan ulang audio**. Buka kembali aplikasi jika diminta oleh macOS. Jika perlu, sambungkan ulang audio setelah berganti perangkat audio atau membangunkan Mac dari mode tidur.
@@ -72,8 +74,8 @@ plutil -convert xml1 -o "$app/Contents/Info.plist" - <<'JSON'
   "CFBundleExecutable": "Oscilloscope",
   "CFBundlePackageType": "APPL",
   "CFBundleDevelopmentRegion": "en",
-  "CFBundleVersion": "3",
-  "CFBundleShortVersionString": "1.2",
+  "CFBundleVersion": "4",
+  "CFBundleShortVersionString": "1.3",
   "LSMinimumSystemVersion": "14.2",
   "LSUIElement": true,
   "NSAudioCaptureUsageDescription": "Oscilloscope analyzes system audio on this Mac to display a live spectrum. Audio is never saved or uploaded."

@@ -1,6 +1,10 @@
 import Accelerate
 import Darwin
 
+enum SpectrumInterpolation: String, Codable, CaseIterable {
+    case off, linear, highPrecision
+}
+
 /// One audio producer calls push. All other methods run on the display thread.
 final class SpectrumAnalyzer {
     static let fftSizes = [512, 1024, 2048, 4096, 8192]
@@ -8,8 +12,11 @@ final class SpectrumAnalyzer {
     static let bandCounts = [32, 48, 64, 84, 96, 128, 160]
     static let defaultBandCount = 84
     private static let capacity = fftSizes.max()!
+    private static let padding = 4
+    private static let fftCapacity = capacity * padding
     private(set) var size = 0
     private(set) var bandCount = 0
+    private(set) var interpolation: SpectrumInterpolation = .highPrecision
     private(set) var levels = [Float]()
     private(set) var peaks = [Float]()
     private(set) var hasSamples = false
@@ -34,14 +41,18 @@ final class SpectrumAnalyzer {
     private let fft: FFTSetup
     private var hann = [Float]()
     private var normalization: Float = 0
-    private var real = [Float](repeating: 0, count: capacity)
-    private var imag = [Float](repeating: 0, count: capacity)
-    private var power = [Float](repeating: 0, count: capacity)
+    private var real = [Float](repeating: 0, count: fftCapacity)
+    private var imag = [Float](repeating: 0, count: fftCapacity)
+    private var power = [Float](repeating: 0, count: fftCapacity)
     private struct Weight {
         let bin: Int
         let powerWeight: Float
     }
     private var weights = [[Weight]]()
+    private var interpolatedWeights = [[Weight]]()
+    private var narrowRanges = [Range<Int>]()
+    private var bandPower = [Float]()
+    private var interpolatedPower = [Float]()
     private var rate: Double = 0
     private var db = [Float]()
     private var age = [Double]()
@@ -49,7 +60,7 @@ final class SpectrumAnalyzer {
 
     init() {
         // A radix-2 setup also supports smaller transforms.
-        let maxLogSize = vDSP_Length(Self.capacity.trailingZeroBitCount)
+        let maxLogSize = vDSP_Length(Self.fftCapacity.trailingZeroBitCount)
         guard let setup = vDSP_create_fftsetup(maxLogSize, FFTRadix(kFFTRadix2)) else {
             preconditionFailure("Cannot initialize the FFT")
         }
@@ -67,9 +78,27 @@ final class SpectrumAnalyzer {
 
     /// Changes only consumer-owned data. The producer keeps publishing full
     /// snapshots, so choosing a longer FFT does not require restarting Core Audio.
-    func configure(size: Int, bandCount: Int = SpectrumAnalyzer.defaultBandCount) {
-        guard Self.fftSizes.contains(size), Self.bandCounts.contains(bandCount),
-              size != self.size || bandCount != self.bandCount else { return }
+    func configure(size: Int, bandCount: Int = SpectrumAnalyzer.defaultBandCount,
+                   interpolation: SpectrumInterpolation = .highPrecision) {
+        guard Self.fftSizes.contains(size), Self.bandCounts.contains(bandCount) else { return }
+        let gridChanged = size != self.size || bandCount != self.bandCount
+        guard gridChanged || interpolation != self.interpolation else { return }
+        self.interpolation = interpolation
+        rate = 0
+        if !gridChanged {
+            // Switching interpolation must not interrupt wide bars or their peak holds.
+            if hasActiveFrame {
+                analyze(slots[Int(reader)])
+                for range in narrowRanges {
+                    for i in range {
+                        levels[i] = Self.visibleLevel(targetLevel(i))
+                        peaks[i] = levels[i]
+                        age[i] = 0
+                    }
+                }
+            }
+            return
+        }
         if size != self.size {
             self.size = size
             hann = vDSP.window(ofType: Float.self, usingSequence: .hanningDenormalized,
@@ -77,8 +106,10 @@ final class SpectrumAnalyzer {
             normalization = 1 / (Float(size) * vDSP.sumOfSquares(hann))
         }
         self.bandCount = bandCount
-        rate = 0
         weights = [[Weight]](repeating: [], count: bandCount)
+        interpolatedWeights = [[Weight]](repeating: [], count: bandCount)
+        bandPower = [Float](repeating: 0, count: bandCount)
+        interpolatedPower = [Float](repeating: 0, count: bandCount)
         levels = [Float](repeating: 0, count: bandCount)
         peaks = [Float](repeating: 0, count: bandCount)
         age = [Double](repeating: 0, count: bandCount)
@@ -229,25 +260,64 @@ final class SpectrumAnalyzer {
     private func configureBands(rate: Double) {
         self.rate = rate
         let edges = bandEdges(rate: rate)
-        // Split each actual bin's power by coverage, never counting it twice.
-        // At 4096 points and 84 bars each overlap is one. For coarse FFTs extend
-        // the first positive bin to the lower edge without including DC.
-        let firstStart = min(edges[0], 0.5)
-        for i in weights.indices {
+        narrowRanges.removeAll(keepingCapacity: true)
+        let factor = interpolation == .highPrecision ? Self.padding : 1
+        let scale = Double(factor)
+        // Fractional bar positions can round an exactly one-bin width slightly
+        // below one. This tolerance is much smaller than any grid subdivision.
+        let oneBin = 1.0 - 1e-9
+        var start = 0
+        for i in 0..<bandCount {
             let lower = edges[i], upper = edges[i + 1]
-            let first = max(1, Int(floor(lower + 0.5)))
-            // Include bin 1 even for a whole band below half a bin.
-            let limit = min(size / 2, max(2, Int(ceil(upper + 0.5))))
-            weights[i].removeAll(keepingCapacity: true)
-            guard first < limit else { continue }
-            for bin in first..<limit {
-                let start = bin == 1 ? firstStart : Double(bin) - 0.5
-                let end = Double(bin) + 0.5
-                let overlap = min(upper, end) - max(lower, start)
-                guard overlap > 0 else { continue }
-                weights[i].append(Weight(bin: bin, powerWeight: Float(overlap / (end - start))))
+            weights[i] = coverageWeights(lower, upper, length: size, firstStart: min(edges[0], 0.5))
+            guard upper - lower < oneBin else {
+                if start < i { narrowRanges.append(start..<i) }
+                start = i + 1
+                continue
+            }
+            guard interpolation != .off else { continue }
+            if (upper - lower) * scale < oneBin {
+                // Very short windows can still have sub-bin bars after padding.
+                interpolatedWeights[i] = linearWeights(lower * scale, upper * scale, length: size * factor)
+            } else {
+                interpolatedWeights[i] = coverageWeights(lower * scale, upper * scale, length: size * factor,
+                                                        firstStart: min(edges[0] * scale, 0.5))
             }
         }
+        if start < bandCount { narrowRanges.append(start..<bandCount) }
+    }
+
+    // Split each bin's power by coverage. Extend the first positive bin to
+    // the lower edge for coarse FFTs, without including DC.
+    private func coverageWeights(_ lower: Double, _ upper: Double, length: Int,
+                                 firstStart: Double) -> [Weight] {
+        let first = max(1, Int(floor(lower + 0.5)))
+        let limit = min(length / 2, max(2, Int(ceil(upper + 0.5))))
+        var weights = [Weight]()
+        guard first < limit else { return weights }
+        for bin in first..<limit {
+            let start = bin == 1 ? firstStart : Double(bin) - 0.5
+            let end = Double(bin) + 0.5
+            let overlap = min(upper, end) - max(lower, start)
+            guard overlap > 0 else { continue }
+            weights.append(Weight(bin: bin, powerWeight: Float(overlap / (end - start))))
+        }
+        return weights
+    }
+
+    // Integrate the line between adjacent power samples over the bar. Outside
+    // the positive-frequency bins, hold the nearest value instead of using DC.
+    private func linearWeights(_ lower: Double, _ upper: Double, length: Int) -> [Weight] {
+        var weights = [Weight]()
+        for bin in Int(floor(lower))..<Int(ceil(upper)) {
+            let a = max(lower - Double(bin), 0)
+            let b = min(upper - Double(bin), 1)
+            let right = (b - a) * (a + b) / 2
+            let last = length / 2 - 1
+            weights.append(Weight(bin: max(1, min(bin, last)), powerWeight: Float(b - a - right)))
+            weights.append(Weight(bin: min(bin + 1, last), powerWeight: Float(right)))
+        }
+        return weights
     }
 
     private func analyze(_ frame: Window) {
@@ -263,24 +333,62 @@ final class SpectrumAnalyzer {
             for i in db.indices { db[i] = -120 }
             return
         }
+        transform(left, right, length: n)
+        for i in weights.indices {
+            bandPower[i] = measure(weights[i], length: n)
+        }
+        if interpolation != .off && !narrowRanges.isEmpty {
+            let length = interpolation == .highPrecision ? n * Self.padding : n
+            // Zero-padding samples the same Hann window at finer frequency steps.
+            if length > n { transform(left, right, length: length) }
+            interpolate(length: length)
+        }
+        for i in db.indices {
+            let sum = bandPower[i]
+            db[i] = sum.isFinite ? 10 * log10f(max(1e-12, sum * normalization)) : -120
+        }
+    }
+
+    private func transform(_ left: UnsafePointer<Float>, _ right: UnsafePointer<Float>, length: Int) {
         // One complex transform carries L in the real part and R in the imaginary
         // part. Adding the powers of mirrored bins cancels the cross terms.
-        vDSP_vmul(left, 1, hann, 1, &real, 1, length)
-        vDSP_vmul(right, 1, hann, 1, &imag, 1, length)
+        vDSP_vmul(left, 1, hann, 1, &real, 1, vDSP_Length(size))
+        vDSP_vmul(right, 1, hann, 1, &imag, 1, vDSP_Length(size))
         real.withUnsafeMutableBufferPointer { r in
             imag.withUnsafeMutableBufferPointer { i in
                 var z = DSPSplitComplex(realp: r.baseAddress!, imagp: i.baseAddress!)
-                vDSP_fft_zip(fft, &z, 1, vDSP_Length(n.trailingZeroBitCount), FFTDirection(FFT_FORWARD))
-                vDSP_zvmags(&z, 1, &power, 1, length)
+                if length > size {
+                    vDSP_vclr(z.realp + size, 1, vDSP_Length(length - size))
+                    vDSP_vclr(z.imagp + size, 1, vDSP_Length(length - size))
+                }
+                vDSP_fft_zip(fft, &z, 1, vDSP_Length(length.trailingZeroBitCount), FFTDirection(FFT_FORWARD))
+                vDSP_zvmags(&z, 1, &power, 1, vDSP_Length(length))
             }
         }
-        for i in db.indices {
-            var sum: Float = 0
-            for weight in weights[i] {
-                let k = weight.bin
-                sum += weight.powerWeight * (power[k] + power[n - k])
+    }
+
+    private func measure(_ weights: [Weight], length: Int) -> Float {
+        var sum: Float = 0
+        for weight in weights {
+            let k = weight.bin
+            sum += weight.powerWeight * (power[k] + power[length - k])
+        }
+        return sum
+    }
+
+    // Redistribute each contiguous narrow region's original power. This also
+    // accounts for the denser FFT without moving energy across a wide bar.
+    private func interpolate(length: Int) {
+        for range in narrowRanges {
+            var original: Float = 0, interpolated: Float = 0
+            for i in range {
+                original += bandPower[i]
+                interpolatedPower[i] = measure(interpolatedWeights[i], length: length)
+                interpolated += interpolatedPower[i]
             }
-            db[i] = sum.isFinite ? 10 * log10f(max(1e-12, sum * normalization)) : -120
+            guard interpolated > 0, interpolated.isFinite else { continue }
+            let scale = original / interpolated
+            for i in range { bandPower[i] = interpolatedPower[i] * scale }
         }
     }
 }

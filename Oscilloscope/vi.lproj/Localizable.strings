@@ -6,6 +6,10 @@
 "hide" = "Ẩn phổ âm thanh";
 "fft" = "Kích thước FFT";
 "bars" = "Số cột";
+"interpolation" = "Nội suy phổ";
+"interpolationOff" = "Tắt";
+"interpolationLinear" = "Nội suy tuyến tính";
+"interpolationHighPrecision" = "Nội suy độ chính xác cao";
 "standard" = "Mặc định";
 "fast" = "Phản hồi nhanh nhất";
 "fine" = "Độ phân giải tần số cao nhất";

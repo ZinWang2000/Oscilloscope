@@ -6,6 +6,10 @@
 "hide" = "Spektrum ausblenden";
 "fft" = "FFT-Größe";
 "bars" = "Anzahl der Balken";
+"interpolation" = "Spektralinterpolation";
+"interpolationOff" = "Aus";
+"interpolationLinear" = "Lineare Interpolation";
+"interpolationHighPrecision" = "Hochpräzise Interpolation";
 "standard" = "Standard";
 "fast" = "Schnellste Reaktion";
 "fine" = "Höchste Frequenzauflösung";

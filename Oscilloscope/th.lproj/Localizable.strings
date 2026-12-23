@@ -6,6 +6,10 @@
 "hide" = "ซ่อนสเปกตรัม";
 "fft" = "ขนาด FFT";
 "bars" = "จำนวนแท่ง";
+"interpolation" = "การประมาณค่าในช่วงของสเปกตรัม";
+"interpolationOff" = "ปิด";
+"interpolationLinear" = "ประมาณค่าในช่วงเชิงเส้น";
+"interpolationHighPrecision" = "ประมาณค่าในช่วงแบบความแม่นยำสูง";
 "standard" = "ค่าเริ่มต้น";
 "fast" = "ตอบสนองเร็วที่สุด";
 "fine" = "ความละเอียดความถี่สูงสุด";

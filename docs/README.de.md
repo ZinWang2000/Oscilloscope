@@ -11,7 +11,7 @@
 
 <p align="center"><a href="demo.md"><strong>▶ Ganze Demo ansehen</strong></a> · <em>Aufgenommen bei der Wiedergabe von <a href="https://youtu.be/Soy4jGPHr3g?si=1__t7mAdfNQ0w5Zn">„テトリス“</a> · Ca. 1 Min. · Ohne Ton</em></p>
 
-[**Oscilloscope 1.2 für macOS laden**](https://github.com/ZinWang2000/Oscilloscope/releases/download/v1.2/Oscilloscope-1.2-Universal.dmg) · [Alle Versionen](https://github.com/ZinWang2000/Oscilloscope/releases)
+[**Oscilloscope 1.3 für macOS laden**](https://github.com/ZinWang2000/Oscilloscope/releases/download/v1.3/Oscilloscope-1.3-Universal.dmg) · [Alle Versionen](https://github.com/ZinWang2000/Oscilloscope/releases)
 
 ## Installation und erste Schritte
 
@@ -43,6 +43,8 @@ Wähle aus 12 Farbverläufen und sechs Größen von 70 % bis 200 %. Du kannst di
 
 Wähle **Deckkraft** über die Menüleiste oder im Kontextmenü des Spektrums. Mit dem Regler kannst du die Deckkraft in Schritten von 1 % zwischen 10 % und 100 % einstellen. Die Änderung ist sofort sichtbar. Du kannst auch direkt 20 %, 40 %, 60 %, 80 % oder 100 % wählen. Die Voreinstellung ist 100 %. Die App merkt sich deine letzte Auswahl.
 
+Öffne **Spektralinterpolation** über die Menüleiste oder per Rechtsklick auf das Spektrum. Standardmäßig ist **Hochpräzise Interpolation** aktiviert. Du kannst auch **Lineare Interpolation** oder **Aus** wählen. Die App übernimmt deine Auswahl sofort und speichert sie. Damit du Veränderungen im Bass besser erkennst, interpoliert sie nur Balken, deren Frequenzbereich schmaler ist als der Abstand zwischen zwei benachbarten FFT-Frequenzen. Die übrigen Balken und die Dauer des Analysefensters bleiben unverändert.
+
 ## Fehlerbehebung
 
 **Die Balken bewegen sich nicht?** Prüfe den Status oben im Menü. Wähle bei pausierter Erfassung **Erfassung fortsetzen**. Öffne **Zugriff auf Systemaudio…**, erlaube Oscilloscope die Aufnahme und wähle **Audio neu verbinden**. Starte die App neu, falls macOS dich dazu auffordert. Auch nach einem Wechsel des Audiogeräts oder dem Aufwachen aus dem Ruhezustand kann eine erneute Verbindung helfen.
@@ -72,8 +74,8 @@ plutil -convert xml1 -o "$app/Contents/Info.plist" - <<'JSON'
   "CFBundleExecutable": "Oscilloscope",
   "CFBundlePackageType": "APPL",
   "CFBundleDevelopmentRegion": "en",
-  "CFBundleVersion": "3",
-  "CFBundleShortVersionString": "1.2",
+  "CFBundleVersion": "4",
+  "CFBundleShortVersionString": "1.3",
   "LSMinimumSystemVersion": "14.2",
   "LSUIElement": true,
   "NSAudioCaptureUsageDescription": "Oscilloscope analyzes system audio on this Mac to display a live spectrum. Audio is never saved or uploaded."

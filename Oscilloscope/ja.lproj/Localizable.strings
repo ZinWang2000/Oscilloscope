@@ -6,6 +6,10 @@
 "hide" = "スペクトラムを隠す";
 "fft" = "FFTサイズ";
 "bars" = "バーの本数";
+"interpolation" = "スペクトラム補間";
+"interpolationOff" = "オフ";
+"interpolationLinear" = "線形補間";
+"interpolationHighPrecision" = "高精度補間";
 "standard" = "デフォルト";
 "fast" = "最速応答";
 "fine" = "最高の周波数分解能";

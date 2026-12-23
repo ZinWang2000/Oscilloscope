@@ -11,7 +11,7 @@
 
 <p align="center"><a href="demo.md"><strong>▶ Ver la demostración completa</strong></a> · <em>Grabada mientras sonaba <a href="https://youtu.be/Soy4jGPHr3g?si=1__t7mAdfNQ0w5Zn">«テトリス»</a> · 1 min aprox. · Sin audio</em></p>
 
-[**Descargar Oscilloscope 1.2 para macOS**](https://github.com/ZinWang2000/Oscilloscope/releases/download/v1.2/Oscilloscope-1.2-Universal.dmg) · [Todas las versiones](https://github.com/ZinWang2000/Oscilloscope/releases)
+[**Descargar Oscilloscope 1.3 para macOS**](https://github.com/ZinWang2000/Oscilloscope/releases/download/v1.3/Oscilloscope-1.3-Universal.dmg) · [Todas las versiones](https://github.com/ZinWang2000/Oscilloscope/releases)
 
 ## Instalación y primeros pasos
 
@@ -43,6 +43,8 @@ Elige entre 12 degradados y seis tamaños del 70 % al 200 %. Puedes mostrar u oc
 
 Elige **Opacidad** en la barra de menús o haz clic con el botón derecho en el espectro y selecciona esa opción. Mueve el regulador del 10 % al 100 % en pasos del 1 % para ver los cambios al instante. También puedes elegir directamente el 20 %, 40 %, 60 %, 80 % o 100 %. El valor inicial es del 100 %. La app recuerda tu última selección.
 
+Abre **Interpolación del espectro** desde la barra de menús o con un clic derecho en el espectro. La opción predeterminada es **Interpolación de alta precisión**. También puedes elegir **Interpolación lineal** o **Desactivada**. La app aplica y guarda tu elección al instante. Para que distingas mejor las variaciones de los graves, solo interpola las barras cuyo ancho de banda es menor que la separación entre dos frecuencias consecutivas de la FFT. Las demás barras y la duración de la ventana de análisis se mantienen sin cambios.
+
 ## Solución de problemas
 
 **¿No se mueve el espectro?** Comprueba el estado de la captura en la parte superior del menú. Si está en pausa, elige **Reanudar la captura**. Abre **Permisos de audio del sistema…**, permite la grabación para Oscilloscope y selecciona **Reconectar el audio**. Vuelve a abrir la app si macOS te lo pide. Si es necesario, vuelve a conectar el audio después de cambiar de dispositivo o de activar el Mac tras un periodo de reposo.
@@ -72,8 +74,8 @@ plutil -convert xml1 -o "$app/Contents/Info.plist" - <<'JSON'
   "CFBundleExecutable": "Oscilloscope",
   "CFBundlePackageType": "APPL",
   "CFBundleDevelopmentRegion": "en",
-  "CFBundleVersion": "3",
-  "CFBundleShortVersionString": "1.2",
+  "CFBundleVersion": "4",
+  "CFBundleShortVersionString": "1.3",
   "LSMinimumSystemVersion": "14.2",
   "LSUIElement": true,
   "NSAudioCaptureUsageDescription": "Oscilloscope analyzes system audio on this Mac to display a live spectrum. Audio is never saved or uploaded."

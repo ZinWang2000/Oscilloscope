@@ -1,8 +1,18 @@
 import AppKit
 
+private extension SpectrumInterpolation {
+    var label: Message {
+        switch self {
+        case .off: return .interpolationOff
+        case .linear: return .interpolationLinear
+        case .highPrecision: return .interpolationHighPrecision
+        }
+    }
+}
+
 extension AppDelegate: NSMenuDelegate {
     private enum Command: Int {
-        case pause, hide, fftSize, barCount, palette, size, opacity, gain, peaks
+        case pause, hide, fftSize, barCount, interpolation, palette, size, opacity, gain, peaks
         case lock, passThrough, float, position, language, retry, privacy, quit
     }
 
@@ -65,6 +75,11 @@ extension AppDelegate: NSMenuDelegate {
         for count in SpectrumAnalyzer.bandCounts {
             let hint = count == SpectrumAnalyzer.defaultBandCount ? " · " + strings[.standard] : ""
             _ = add(String(count) + hint, .barCount, in: bars, value: count, checked: settings.barCount == count)
+        }
+        let interpolation = submenu(strings[.interpolation], icon: "chart.xyaxis.line")
+        for mode in SpectrumInterpolation.allCases {
+            let option = add(strings[mode.label], .interpolation, in: interpolation, checked: settings.interpolation == mode)
+            option.representedObject = mode
         }
         menu.addItem(.separator())
 
@@ -142,6 +157,9 @@ extension AppDelegate: NSMenuDelegate {
         case .opacity: setOpacity(value); return
         case .fftSize: settings.fftSize = value
         case .barCount: settings.barCount = value
+        case .interpolation:
+            guard let mode = sender.representedObject as? SpectrumInterpolation else { return }
+            settings.interpolation = mode
         case .palette: settings.palette = value
         case .size: settings.scale = value
         case .gain: settings.gain = value

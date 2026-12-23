@@ -16,6 +16,22 @@ struct PanelTests {
         precondition(!saved.floating && !saved.showPeaks && saved.scale == 150 && saved.palette == 3 && saved.gain == 6)
         precondition(saved.fftSize == 4096 && saved.barCount == 84)
         precondition(saved.language == nil)
+        precondition(defaults.interpolation == .highPrecision && saved.interpolation == .highPrecision)
+        let previous = try decode(#"{"fftSize":2048,"barCount":160,"opacity":37}"#)
+        precondition(previous.interpolation == .highPrecision && previous.fftSize == 2048)
+        precondition(previous.barCount == 160 && previous.opacity == 37)
+        for invalid in [#""unknown""#, "null", "1", "true", "[]"] {
+            let fallback = try decode(#"{"interpolation":\#(invalid),"fftSize":1024,"barCount":96,"opacity":80}"#)
+            precondition(fallback.interpolation == .highPrecision && fallback.fftSize == 1024)
+            precondition(fallback.barCount == 96 && fallback.opacity == 80)
+        }
+        for mode in SpectrumInterpolation.allCases {
+            var selection = previous
+            selection.interpolation = mode
+            let restored = try JSONDecoder().decode(Settings.self, from: JSONEncoder().encode(selection))
+            precondition(restored.interpolation == mode && restored.opacity == previous.opacity)
+            precondition(restored.fftSize == previous.fftSize && restored.barCount == previous.barCount)
+        }
         precondition(defaults.opacity == 100 && saved.opacity == 100)
         for invalid in ["9", "101", "50.5", "null", #""60""#, "false"] {
             let fallback = try decode(#"{"opacity":\#(invalid),"gain":6,"locked":true}"#)
@@ -69,7 +85,7 @@ struct PanelTests {
                 precondition(!restored.floating && !restored.showPeaks && restored.gain == 6)
             }
         }
-        print("Passed FFT size and bar count migration, persistence and independent fallback")
+        print("Passed FFT size, bar count and interpolation migration, persistence and independent fallback")
     }
 
     static func testOpacity() {
@@ -119,20 +135,25 @@ struct PanelTests {
         precondition(panel.frame.size == NSSize(width: 420, height: 88))
         let originalFrame = panel.frame
         precondition(panel.spectrum.analyzer.size == 4096 && panel.spectrum.analyzer.bandCount == 84)
+        precondition(panel.spectrum.analyzer.interpolation == .highPrecision)
         precondition(SpectrumAnalyzer.fftSizes == [512, 1024, 2048, 4096, 8192])
         precondition(SpectrumAnalyzer.bandCounts == [32, 48, 64, 84, 96, 128, 160])
         for size in SpectrumAnalyzer.fftSizes {
             config.fftSize = size
             for count in SpectrumAnalyzer.bandCounts {
                 config.barCount = count
-                panel.apply(config)
-                let analyzer = panel.spectrum.analyzer
-                precondition(analyzer.size == size && analyzer.bandCount == count)
-                precondition(analyzer.levels.count == count && analyzer.peaks.count == count)
-                precondition(panel.frame == originalFrame)
+                for mode in SpectrumInterpolation.allCases {
+                    config.interpolation = mode
+                    panel.apply(config)
+                    let analyzer = panel.spectrum.analyzer
+                    precondition(analyzer.interpolation == mode)
+                    precondition(analyzer.size == size && analyzer.bandCount == count)
+                    precondition(analyzer.levels.count == count && analyzer.peaks.count == count)
+                    precondition(panel.frame == originalFrame)
+                }
             }
         }
-        print("Passed all 35 FFT size and bar count combinations with a stable panel frame")
+        print("Passed all FFT size, bar count and interpolation combinations with a stable panel frame")
         for lock in [true, false] {
             for pass in [true, false] {
                 config.locked = lock

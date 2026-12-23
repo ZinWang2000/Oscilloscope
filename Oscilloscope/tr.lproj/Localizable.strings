@@ -6,6 +6,10 @@
 "hide" = "Spektrumu gizle";
 "fft" = "FFT boyutu";
 "bars" = "Çubuk sayısı";
+"interpolation" = "Spektrum enterpolasyonu";
+"interpolationOff" = "Kapalı";
+"interpolationLinear" = "Doğrusal enterpolasyon";
+"interpolationHighPrecision" = "Yüksek hassasiyetli enterpolasyon";
 "standard" = "Saptanmış";
 "fast" = "En hızlı tepki";
 "fine" = "En yüksek frekans çözünürlüğü";

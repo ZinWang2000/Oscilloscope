@@ -6,6 +6,10 @@
 "hide" = "隱藏頻譜";
 "fft" = "FFT 點數";
 "bars" = "頻譜柱數量";
+"interpolation" = "頻譜插值";
+"interpolationOff" = "關閉";
+"interpolationLinear" = "線性插值";
+"interpolationHighPrecision" = "高精度插值";
 "standard" = "預設";
 "fast" = "反應最快";
 "fine" = "頻率解析度最高";

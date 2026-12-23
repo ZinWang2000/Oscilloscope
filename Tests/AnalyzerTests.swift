@@ -108,6 +108,91 @@ struct AnalyzerTests {
         precondition(analyzer.size == 4096 && analyzer.bandCount == 84 && analyzer.levels == saved)
     }
 
+    static func testInterpolationScope() {
+        let analyzer = SpectrumAnalyzer()
+        precondition(analyzer.interpolation == .highPrecision)
+        analyzer.gainDB = 24
+        for size in sizes {
+            // Two impulses give a non-flat spectrum with every narrow bar visible.
+            var samples = [Float](repeating: 0, count: size)
+            samples[size / 2] = 1
+            samples[size / 2 + size / 8] = 0.375
+            for count in counts {
+                for rate in [32_000.0, 44_100, 48_000, 96_000, 192_000] {
+                    func measure(_ mode: SpectrumInterpolation) -> [Float] {
+                        analyzer.reset()
+                        analyzer.configure(size: size, bandCount: count, interpolation: mode)
+                        analyzer.push(samples, samples, size, rate)
+                        analyzer.advance(dt: 2)
+                        checkDisplay(analyzer, count: count)
+                        return analyzer.levels
+                    }
+                    let reference = measure(.off)
+                    let edges = analyzer.bandEdges(rate: rate)
+                    for mode in [SpectrumInterpolation.linear, .highPrecision] {
+                        let result = measure(mode)
+                        precondition(analyzer.bandEdges(rate: rate) == edges)
+                        var before: Float = 0, after: Float = 0
+                        for i in 0...count {
+                            if i < count && edges[i + 1] - edges[i] < 1 - 1e-9 {
+                                precondition(result[i] > 0 && result[i] < 1)
+                                before += powf(10, reference[i] * 5)
+                                after += powf(10, result[i] * 5)
+                            } else {
+                                // Check each run independently, including any run after a wide bar.
+                                precondition(abs(before - after) <= before * 0.00001)
+                                before = 0
+                                after = 0
+                                if i < count { precondition(result[i] == reference[i]) }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        print("Passed interpolation scope, one-bin boundaries and narrow-region power conservation")
+    }
+
+    static func testBassInterpolation() {
+        let analyzer = SpectrumAnalyzer()
+        func select(_ mode: SpectrumInterpolation) {
+            analyzer.configure(size: 2048, bandCount: 160, interpolation: mode)
+        }
+        for hz in [40.0, 50.0] {
+            analyzer.reset()
+            select(.off)
+            let bass = tone(hz, size: 2048).map { $0 * 0.2 }
+            analyzer.push(bass, bass, bass.count, 48_000)
+            analyzer.advance(dt: 2)
+            let original = analyzer.levels
+            precondition(original[3] == original[4] && original[4] == original[5])
+            // Redraw the held frame without waiting for any more audio.
+            select(.linear)
+            let linear = analyzer.levels
+            precondition(linear[4] > linear[3] && linear[4] > linear[5])
+            select(.highPrecision)
+            let precise = analyzer.levels
+            precondition(precise.firstIndex(of: precise.max()!) == (hz == 40 ? 3 : 5))
+            select(.off)
+            precondition(analyzer.levels == original)
+        }
+
+        // A mid-release wide bar must keep both its level and its peak across switches.
+        let high = tone(6000, size: 2048)
+        analyzer.push(high, high, high.count, 48_000)
+        analyzer.advance(dt: 2)
+        analyzer.push(silence, silence, 2048, 48_000)
+        analyzer.advance(dt: 0.040)
+        let levels = analyzer.levels, peaks = analyzer.peaks
+        let i = peaks.firstIndex(of: peaks.max()!)!
+        precondition(peaks[i] > levels[i] && levels[i] > 0)
+        for mode in [SpectrumInterpolation.linear, .highPrecision, .off] {
+            select(mode)
+            precondition(analyzer.levels[i] == levels[i] && analyzer.peaks[i] == peaks[i])
+        }
+        print("Passed bass localization, held-frame mode changes and uninterrupted wide peaks")
+    }
+
     static func testLiveChanges() {
         let analyzer = SpectrumAnalyzer()
         let signal = tone(6000, size: 256)
@@ -124,7 +209,8 @@ struct AnalyzerTests {
         ready.wait()
         for i in 0..<100 {
             let count = counts[i % counts.count]
-            analyzer.configure(size: sizes[i % sizes.count], bandCount: count)
+            let modes = SpectrumInterpolation.allCases
+            analyzer.configure(size: sizes[i % sizes.count], bandCount: count, interpolation: modes[i % modes.count])
             analyzer.advance(dt: 1 / 120)
             checkDisplay(analyzer, count: count)
         }
@@ -215,6 +301,8 @@ struct AnalyzerTests {
     static func main() {
         testDefaultBands()
         testConfigurations()
+        testInterpolationScope()
+        testBassInterpolation()
         testHeldFrame()
         testLiveChanges()
         testResponse()

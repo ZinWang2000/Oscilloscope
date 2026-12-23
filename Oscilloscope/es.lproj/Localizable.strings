@@ -6,6 +6,10 @@
 "hide" = "Ocultar el espectro";
 "fft" = "Tamaño de la FFT";
 "bars" = "Número de barras";
+"interpolation" = "Interpolación del espectro";
+"interpolationOff" = "Desactivada";
+"interpolationLinear" = "Interpolación lineal";
+"interpolationHighPrecision" = "Interpolación de alta precisión";
 "standard" = "Por omisión";
 "fast" = "Respuesta más rápida";
 "fine" = "Máxima resolución en frecuencia";

@@ -6,6 +6,10 @@
 "hide" = "隐藏频谱";
 "fft" = "FFT 点数";
 "bars" = "频谱条数";
+"interpolation" = "频谱插值";
+"interpolationOff" = "关闭";
+"interpolationLinear" = "线性插值";
+"interpolationHighPrecision" = "高精度插值";
 "standard" = "默认";
 "fast" = "响应最快";
 "fine" = "频率分辨率最高";

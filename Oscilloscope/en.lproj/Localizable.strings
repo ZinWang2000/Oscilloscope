@@ -6,6 +6,10 @@
 "hide" = "Hide spectrum";
 "fft" = "FFT size";
 "bars" = "Number of bars";
+"interpolation" = "Spectrum interpolation";
+"interpolationOff" = "Off";
+"interpolationLinear" = "Linear interpolation";
+"interpolationHighPrecision" = "High-precision interpolation";
 "standard" = "Default";
 "fast" = "Fastest response";
 "fine" = "Highest frequency resolution";

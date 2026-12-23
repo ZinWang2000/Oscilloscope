@@ -56,6 +56,7 @@ struct Settings: Codable {
     var origin: CGPoint?
     var fftSize = SpectrumAnalyzer.defaultSize
     var barCount = SpectrumAnalyzer.defaultBandCount
+    var interpolation: SpectrumInterpolation = .highPrecision
 
     // Original mode in the old dual-mode build ignored both stored selections.
     private enum LegacyKey: String, CodingKey { case original }
@@ -81,6 +82,7 @@ struct Settings: Codable {
         if let i = try? c.decode(Int.self, forKey: .scale), Self.sizes.contains(i) { scale = i }
         if let i = try? c.decode(Int.self, forKey: .opacity), Self.opacityRange.contains(i) { opacity = i }
         if let i = try? c.decode(Int.self, forKey: .gain), Self.gains.contains(i) { gain = i }
+        if let mode = try? c.decode(SpectrumInterpolation.self, forKey: .interpolation) { interpolation = mode }
         let legacy = try decoder.container(keyedBy: LegacyKey.self)
         let usingOriginal = (try? legacy.decode(Bool.self, forKey: .original)) ?? false
         if !usingOriginal {

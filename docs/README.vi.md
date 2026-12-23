@@ -11,7 +11,7 @@
 
 <p align="center"><a href="demo.md"><strong>▶ Xem toàn bộ video</strong></a> · <em>Quay khi đang phát <a href="https://youtu.be/Soy4jGPHr3g?si=1__t7mAdfNQ0w5Zn">“テトリス”</a> · Khoảng 1 phút · Không có âm thanh</em></p>
 
-[**Tải Oscilloscope 1.2 cho macOS**](https://github.com/ZinWang2000/Oscilloscope/releases/download/v1.2/Oscilloscope-1.2-Universal.dmg) · [Tất cả phiên bản](https://github.com/ZinWang2000/Oscilloscope/releases)
+[**Tải Oscilloscope 1.3 cho macOS**](https://github.com/ZinWang2000/Oscilloscope/releases/download/v1.3/Oscilloscope-1.3-Universal.dmg) · [Tất cả phiên bản](https://github.com/ZinWang2000/Oscilloscope/releases)
 
 ## Cài đặt và bắt đầu
 
@@ -43,6 +43,8 @@ Bạn có thể chọn một trong 12 bảng màu chuyển sắc và 6 kích th�
 
 Chọn **Độ mờ đục** trên thanh menu hoặc trong menu hiện ra khi bạn bấm chuột phải vào phổ. Kéo thanh trượt từ 10% đến 100% theo từng bước 1% để xem ngay kết quả. Bạn cũng có thể chọn nhanh 20%, 40%, 60%, 80% hoặc 100%. Giá trị mặc định là 100%. Ứng dụng ghi nhớ lựa chọn gần nhất khi bạn mở lại.
 
+Mở **Nội suy phổ** từ thanh menu hoặc bấm chuột phải vào phổ rồi chọn mục này. Mặc định, ứng dụng dùng **Nội suy độ chính xác cao**. Bạn cũng có thể chọn **Nội suy tuyến tính** hoặc **Tắt**. Lựa chọn có hiệu lực ngay và được lưu cho lần mở sau. Để bạn dễ thấy sự thay đổi của âm trầm, ứng dụng chỉ nội suy các cột có dải tần hẹp hơn khoảng cách giữa hai điểm tần số FFT liền kề. Các cột khác và độ dài cửa sổ phân tích vẫn giữ nguyên.
+
 ## Khắc phục sự cố
 
 **Phổ không chuyển động?** Kiểm tra trạng thái thu âm thanh ở đầu menu. Nếu đã tạm dừng, hãy chọn **Tiếp tục thu âm thanh**. Mở **Quyền ghi âm thanh hệ thống…**, cấp quyền ghi âm cho Oscilloscope rồi chọn **Kết nối lại âm thanh**. Mở lại ứng dụng nếu macOS yêu cầu. Nếu cần, hãy kết nối lại sau khi đổi thiết bị âm thanh hoặc đánh thức máy Mac.
@@ -72,8 +74,8 @@ plutil -convert xml1 -o "$app/Contents/Info.plist" - <<'JSON'
   "CFBundleExecutable": "Oscilloscope",
   "CFBundlePackageType": "APPL",
   "CFBundleDevelopmentRegion": "en",
-  "CFBundleVersion": "3",
-  "CFBundleShortVersionString": "1.2",
+  "CFBundleVersion": "4",
+  "CFBundleShortVersionString": "1.3",
   "LSMinimumSystemVersion": "14.2",
   "LSUIElement": true,
   "NSAudioCaptureUsageDescription": "Oscilloscope analyzes system audio on this Mac to display a live spectrum. Audio is never saved or uploaded."

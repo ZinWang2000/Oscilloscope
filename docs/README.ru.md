@@ -11,7 +11,7 @@
 
 <p align="center"><a href="demo.md"><strong>▶ Смотреть демо целиком</strong></a> · <em>Во время записи играла <a href="https://youtu.be/Soy4jGPHr3g?si=1__t7mAdfNQ0w5Zn">«テトリス»</a> · Около минуты · Без звука</em></p>
 
-[**Скачать Oscilloscope 1.2 для macOS**](https://github.com/ZinWang2000/Oscilloscope/releases/download/v1.2/Oscilloscope-1.2-Universal.dmg) · [Все версии](https://github.com/ZinWang2000/Oscilloscope/releases)
+[**Скачать Oscilloscope 1.3 для macOS**](https://github.com/ZinWang2000/Oscilloscope/releases/download/v1.3/Oscilloscope-1.3-Universal.dmg) · [Все версии](https://github.com/ZinWang2000/Oscilloscope/releases)
 
 ## Установка и первый запуск
 
@@ -43,6 +43,8 @@
 
 Выберите **Непрозрачность** в строке меню или в меню, которое открывается по щелчку правой кнопкой мыши на спектре. Перемещайте ползунок от 10 % до 100 % с шагом 1 %, чтобы сразу видеть результат. Также можно выбрать 20 %, 40 %, 60 %, 80 % или 100 %. По умолчанию установлено 100 %. Приложение запоминает последнее значение.
 
+Откройте меню **Интерполяция спектра** в строке меню или щёлкните правой кнопкой мыши по спектру и выберите этот пункт. По умолчанию включена **Высокоточная интерполяция**. Также доступны варианты «**Линейная интерполяция**» и «**Выкл.**». Приложение сразу применяет и сохраняет ваш выбор. Чтобы изменения баса были заметнее, интерполяция применяется только к столбцам, у которых ширина полосы меньше шага частот БПФ. Остальные столбцы и длительность окна анализа не меняются.
+
 ## Устранение неполадок
 
 **Столбцы не двигаются?** Проверьте состояние захвата в верхней части меню. Если захват приостановлен, выберите **Возобновить захват**. Откройте **Доступ к системному звуку…**, разрешите Oscilloscope записывать звук и выберите **Подключить звук заново**. Если macOS попросит перезапустить приложение, сделайте это. После смены аудиоустройства или выхода Mac из режима сна при необходимости подключите звук заново.
@@ -72,8 +74,8 @@ plutil -convert xml1 -o "$app/Contents/Info.plist" - <<'JSON'
   "CFBundleExecutable": "Oscilloscope",
   "CFBundlePackageType": "APPL",
   "CFBundleDevelopmentRegion": "en",
-  "CFBundleVersion": "3",
-  "CFBundleShortVersionString": "1.2",
+  "CFBundleVersion": "4",
+  "CFBundleShortVersionString": "1.3",
   "LSMinimumSystemVersion": "14.2",
   "LSUIElement": true,
   "NSAudioCaptureUsageDescription": "Oscilloscope analyzes system audio on this Mac to display a live spectrum. Audio is never saved or uploaded."

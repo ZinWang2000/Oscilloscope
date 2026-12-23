@@ -11,7 +11,7 @@
 
 <p align="center"><a href="demo.md"><strong>▶ Guarda la demo completa</strong></a> · <em>Registrata durante la riproduzione di <a href="https://youtu.be/Soy4jGPHr3g?si=1__t7mAdfNQ0w5Zn">«テトリス»</a> · Circa 1 min · Senza audio</em></p>
 
-[**Scarica Oscilloscope 1.2 per macOS**](https://github.com/ZinWang2000/Oscilloscope/releases/download/v1.2/Oscilloscope-1.2-Universal.dmg) · [Tutte le versioni](https://github.com/ZinWang2000/Oscilloscope/releases)
+[**Scarica Oscilloscope 1.3 per macOS**](https://github.com/ZinWang2000/Oscilloscope/releases/download/v1.3/Oscilloscope-1.3-Universal.dmg) · [Tutte le versioni](https://github.com/ZinWang2000/Oscilloscope/releases)
 
 ## Installazione e primo avvio
 
@@ -43,6 +43,8 @@ Puoi scegliere tra 12 sfumature e sei dimensioni dal 70% al 200%. Mostra o nasco
 
 Scegli **Opacità** dalla barra dei menu o dal menu che si apre facendo clic con il tasto destro sullo spettro. Trascina il cursore dal 10% al 100% a passi dell’1% per vedere subito il risultato. Puoi anche selezionare direttamente il 20%, 40%, 60%, 80% o 100%. Il valore predefinito è 100%. L’app ricorda la tua ultima scelta.
 
+Apri **Interpolazione dello spettro** dalla barra dei menu o con un clic destro sullo spettro. L’opzione predefinita è **Interpolazione ad alta precisione**. Puoi anche scegliere **Interpolazione lineare** o **Disattivata**. L’app applica subito la scelta e la memorizza. Per rendere più visibili le variazioni dei bassi, interpola solo le barre la cui banda è più stretta della distanza tra due frequenze adiacenti della FFT. Le altre barre e la durata della finestra di analisi restano invariate.
+
 ## Risoluzione dei problemi
 
 **Lo spettro non si muove?** Controlla lo stato dell’acquisizione in cima al menu. Se è in pausa, scegli **Riprendi acquisizione**. Apri **Autorizzazioni audio di sistema…**, consenti la registrazione per Oscilloscope e seleziona **Riconnetti l’audio**. Se macOS lo richiede, riapri l’app. Se necessario, riconnetti l’audio dopo aver cambiato dispositivo audio o riattivato il Mac.
@@ -72,8 +74,8 @@ plutil -convert xml1 -o "$app/Contents/Info.plist" - <<'JSON'
   "CFBundleExecutable": "Oscilloscope",
   "CFBundlePackageType": "APPL",
   "CFBundleDevelopmentRegion": "en",
-  "CFBundleVersion": "3",
-  "CFBundleShortVersionString": "1.2",
+  "CFBundleVersion": "4",
+  "CFBundleShortVersionString": "1.3",
   "LSMinimumSystemVersion": "14.2",
   "LSUIElement": true,
   "NSAudioCaptureUsageDescription": "Oscilloscope analyzes system audio on this Mac to display a live spectrum. Audio is never saved or uploaded."

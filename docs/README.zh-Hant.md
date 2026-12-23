@@ -11,7 +11,7 @@
 
 <p align="center"><a href="demo.md"><strong>▶ 觀看完整示範</strong></a> · <em>錄製時播放<a href="https://youtu.be/Soy4jGPHr3g?si=1__t7mAdfNQ0w5Zn">《テトリス》</a> · 約 1 分鐘 · 無聲錄影</em></p>
 
-[**下載 macOS 通用版 1.2**](https://github.com/ZinWang2000/Oscilloscope/releases/download/v1.2/Oscilloscope-1.2-Universal.dmg) · [所有版本](https://github.com/ZinWang2000/Oscilloscope/releases)
+[**下載 macOS 通用版 1.3**](https://github.com/ZinWang2000/Oscilloscope/releases/download/v1.3/Oscilloscope-1.3-Universal.dmg) · [所有版本](https://github.com/ZinWang2000/Oscilloscope/releases)
 
 ## 安裝與授權
 
@@ -43,6 +43,8 @@
 
 從選單列或在頻譜上按一下滑鼠右鍵，選擇「不透明度」。拖移滑桿即可在 10% 到 100% 之間以 1% 為單位調整，並即時預覽效果。也可直接選擇 20%、40%、60%、80% 或 100%。預設值為 100%，下次啟動時會保留上次的設定。
 
+從選單列開啟「**頻譜插值**」，或在頻譜上按右鍵選取此項目。預設使用「**高精度插值**」，也可選擇「**線性插值**」或「**關閉**」。設定會立即生效並自動儲存。插值只套用於頻寬小於相鄰 FFT 頻點間距的頻譜柱，讓低音的變化更清楚。其他頻譜柱和分析視窗的長度維持不變。
+
 ## 常見問題
 
 **頻譜沒有反應？** 請先查看選單頂端的擷取狀態。如果已暫停，選擇「繼續擷取」。從「系統音訊權限…」允許 Oscilloscope 錄製系統音訊，再選擇「重新連接音訊」。如果 macOS 要求重新打開 App，請依照提示操作。更換音訊裝置或喚醒 Mac 後若沒有反應，也可重新連接。
@@ -72,8 +74,8 @@ plutil -convert xml1 -o "$app/Contents/Info.plist" - <<'JSON'
   "CFBundleExecutable": "Oscilloscope",
   "CFBundlePackageType": "APPL",
   "CFBundleDevelopmentRegion": "en",
-  "CFBundleVersion": "3",
-  "CFBundleShortVersionString": "1.2",
+  "CFBundleVersion": "4",
+  "CFBundleShortVersionString": "1.3",
   "LSMinimumSystemVersion": "14.2",
   "LSUIElement": true,
   "NSAudioCaptureUsageDescription": "Oscilloscope analyzes system audio on this Mac to display a live spectrum. Audio is never saved or uploaded."
